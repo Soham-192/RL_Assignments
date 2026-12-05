@@ -1,0 +1,12 @@
+visible units 190  hidden 64  train waves 7159  held-out waves 2548
+  rbm epoch    0 cd-loss +0.0388  recon-bce 21.147  PLL train -21.157 val -22.650
+  rbm epoch   50 cd-loss -0.0682  recon-bce 13.583  PLL train -16.927 val -18.935
+  rbm epoch  100 cd-loss -0.4280  recon-bce 10.930  PLL train -15.960 val -18.525
+  rbm epoch  150 cd-loss -0.2476  recon-bce 9.233  PLL train -15.433 val -18.442
+  rbm epoch  200 cd-loss -0.3478  recon-bce 8.111  PLL train -15.070 val -18.425
+  rbm epoch  250 cd-loss +0.2375  recon-bce 7.269  PLL train -14.865 val -18.514
+  rbm epoch  299 cd-loss +0.0426  recon-bce 6.941  PLL train -14.683 val -18.483
+max |weight difference| vs cached rbm.pt: 0.00e+00
+final: {"train": {"recon_bce": 6.940769672393799, "recon_bit_errors": 2.8300042152404785, "free_energy": -16.726673126220703, "pll": -14.683265686035156}, "val": {"recon_bce": 9.31031322479248, "recon_bit_errors": 3.6145997047424316, "free_energy": -14.002904891967773, "pll": -18.48341178894043}}
+independent-model PLL: {"train": -21.11170768737793, "val": -22.597505569458008}
+saved D:\MTech Amrita\SEM 3\RL\Project\results\figures\rbm_training.png

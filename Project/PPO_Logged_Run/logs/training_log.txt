@@ -1,0 +1,119 @@
+start 2026-11-24 23:02:58  episodes=960 seed=0
+[validation] after episode    0: mean   3341.5 LU (unchanged layout   3341.5 LU)  Random 3534.7  Class 2640.9  Dedicated 3849.0
+episode   10/960  mean reduction (last 10)    32.5 LU  t     10s
+episode   20/960  mean reduction (last 10)    58.6 LU  t     20s
+episode   30/960  mean reduction (last 10)    23.1 LU  t     31s
+episode   40/960  mean reduction (last 10)    83.5 LU  t     41s
+episode   50/960  mean reduction (last 10)    48.5 LU  t     51s
+[validation] after episode   50: mean   3341.5 LU (unchanged layout   3341.5 LU)  Random 3534.7  Class 2640.9  Dedicated 3849.0
+episode   60/960  mean reduction (last 10)    32.1 LU  t     62s
+episode   70/960  mean reduction (last 10)    70.7 LU  t     72s
+episode   80/960  mean reduction (last 10)    16.2 LU  t     82s
+episode   90/960  mean reduction (last 10)    28.1 LU  t     91s
+episode  100/960  mean reduction (last 10)    61.7 LU  t    100s
+[validation] after episode  100: mean   3339.2 LU (unchanged layout   3341.5 LU)  Random 3498.6  Class 2640.9  Dedicated 3878.1
+episode  110/960  mean reduction (last 10)    78.8 LU  t    109s
+episode  120/960  mean reduction (last 10)    26.7 LU  t    118s
+episode  130/960  mean reduction (last 10)    66.8 LU  t    127s
+episode  140/960  mean reduction (last 10)    40.3 LU  t    135s
+episode  150/960  mean reduction (last 10)   -10.6 LU  t    144s
+[validation] after episode  150: mean   3295.7 LU (unchanged layout   3341.5 LU)  Random 3449.8  Class 2621.2  Dedicated 3816.0
+episode  160/960  mean reduction (last 10)    51.5 LU  t    153s
+episode  170/960  mean reduction (last 10)    46.0 LU  t    162s
+episode  180/960  mean reduction (last 10)    73.2 LU  t    171s
+episode  190/960  mean reduction (last 10)    56.0 LU  t    179s
+episode  200/960  mean reduction (last 10)    60.8 LU  t    188s
+[validation] after episode  200: mean   3305.6 LU (unchanged layout   3341.5 LU)  Random 3438.0  Class 2640.9  Dedicated 3838.0
+episode  210/960  mean reduction (last 10)    26.2 LU  t    198s
+episode  220/960  mean reduction (last 10)    59.0 LU  t    206s
+episode  230/960  mean reduction (last 10)    63.5 LU  t    215s
+episode  240/960  mean reduction (last 10)    45.7 LU  t    226s
+episode  250/960  mean reduction (last 10)    69.8 LU  t    234s
+[validation] after episode  250: mean   3303.7 LU (unchanged layout   3341.5 LU)  Random 3436.7  Class 2636.4  Dedicated 3838.0
+episode  260/960  mean reduction (last 10)    41.9 LU  t    245s
+episode  270/960  mean reduction (last 10)    32.7 LU  t    256s
+episode  280/960  mean reduction (last 10)    48.8 LU  t    268s
+episode  290/960  mean reduction (last 10)    64.4 LU  t    280s
+episode  300/960  mean reduction (last 10)    44.0 LU  t    292s
+[validation] after episode  300: mean   3330.8 LU (unchanged layout   3341.5 LU)  Random 3494.8  Class 2642.8  Dedicated 3854.9
+episode  310/960  mean reduction (last 10)    75.6 LU  t    304s
+episode  320/960  mean reduction (last 10)    97.9 LU  t    317s
+episode  330/960  mean reduction (last 10)    71.2 LU  t    328s
+episode  340/960  mean reduction (last 10)   113.5 LU  t    339s
+episode  350/960  mean reduction (last 10)    55.2 LU  t    351s
+[validation] after episode  350: mean   3312.5 LU (unchanged layout   3341.5 LU)  Random 3506.1  Class 2636.4  Dedicated 3795.0
+episode  360/960  mean reduction (last 10)    15.2 LU  t    362s
+episode  370/960  mean reduction (last 10)    50.2 LU  t    375s
+episode  380/960  mean reduction (last 10)    73.7 LU  t    386s
+episode  390/960  mean reduction (last 10)    81.9 LU  t    396s
+episode  400/960  mean reduction (last 10)    79.9 LU  t    405s
+[validation] after episode  400: mean   3268.6 LU (unchanged layout   3341.5 LU)  Random 3400.0  Class 2636.4  Dedicated 3769.3
+episode  410/960  mean reduction (last 10)   106.3 LU  t    415s
+episode  420/960  mean reduction (last 10)    42.8 LU  t    423s
+episode  430/960  mean reduction (last 10)    67.6 LU  t    433s
+episode  440/960  mean reduction (last 10)    72.1 LU  t    443s
+episode  450/960  mean reduction (last 10)    82.8 LU  t    453s
+[validation] after episode  450: mean   3302.9 LU (unchanged layout   3341.5 LU)  Random 3472.4  Class 2626.7  Dedicated 3809.6
+episode  460/960  mean reduction (last 10)    44.4 LU  t    465s
+episode  470/960  mean reduction (last 10)   102.1 LU  t    476s
+episode  480/960  mean reduction (last 10)    42.3 LU  t    486s
+episode  490/960  mean reduction (last 10)    52.5 LU  t    495s
+episode  500/960  mean reduction (last 10)    67.2 LU  t    505s
+[validation] after episode  500: mean   3298.6 LU (unchanged layout   3341.5 LU)  Random 3436.6  Class 2648.0  Dedicated 3811.2
+episode  510/960  mean reduction (last 10)    80.0 LU  t    514s
+episode  520/960  mean reduction (last 10)    85.5 LU  t    523s
+episode  530/960  mean reduction (last 10)   115.0 LU  t    532s
+episode  540/960  mean reduction (last 10)    95.4 LU  t    542s
+episode  550/960  mean reduction (last 10)    96.0 LU  t    552s
+[validation] after episode  550: mean   3292.3 LU (unchanged layout   3341.5 LU)  Random 3429.9  Class 2648.0  Dedicated 3798.9
+episode  560/960  mean reduction (last 10)    45.9 LU  t    564s
+episode  570/960  mean reduction (last 10)    51.2 LU  t    574s
+episode  580/960  mean reduction (last 10)    72.6 LU  t    584s
+episode  590/960  mean reduction (last 10)    74.6 LU  t    594s
+episode  600/960  mean reduction (last 10)    10.8 LU  t    605s
+[validation] after episode  600: mean   3279.8 LU (unchanged layout   3341.5 LU)  Random 3395.3  Class 2636.4  Dedicated 3807.8
+episode  610/960  mean reduction (last 10)    74.0 LU  t    616s
+episode  620/960  mean reduction (last 10)   113.0 LU  t    626s
+episode  630/960  mean reduction (last 10)   105.8 LU  t    636s
+episode  640/960  mean reduction (last 10)    66.2 LU  t    645s
+episode  650/960  mean reduction (last 10)     7.6 LU  t    655s
+[validation] after episode  650: mean   3313.4 LU (unchanged layout   3341.5 LU)  Random 3491.0  Class 2636.4  Dedicated 3812.7
+episode  660/960  mean reduction (last 10)    78.6 LU  t    665s
+episode  670/960  mean reduction (last 10)    63.3 LU  t    675s
+episode  680/960  mean reduction (last 10)    98.8 LU  t    685s
+episode  690/960  mean reduction (last 10)   125.7 LU  t    695s
+episode  700/960  mean reduction (last 10)    93.7 LU  t    705s
+[validation] after episode  700: mean   3328.2 LU (unchanged layout   3341.5 LU)  Random 3491.7  Class 2636.4  Dedicated 3856.6
+episode  710/960  mean reduction (last 10)    72.3 LU  t    714s
+episode  720/960  mean reduction (last 10)    96.5 LU  t    723s
+episode  730/960  mean reduction (last 10)    62.9 LU  t    733s
+episode  740/960  mean reduction (last 10)    68.3 LU  t    742s
+episode  750/960  mean reduction (last 10)    51.9 LU  t    750s
+[validation] after episode  750: mean   3286.2 LU (unchanged layout   3341.5 LU)  Random 3436.0  Class 2619.8  Dedicated 3802.9
+episode  760/960  mean reduction (last 10)    66.9 LU  t    759s
+episode  770/960  mean reduction (last 10)    40.8 LU  t    768s
+episode  780/960  mean reduction (last 10)    46.1 LU  t    777s
+episode  790/960  mean reduction (last 10)    46.1 LU  t    785s
+episode  800/960  mean reduction (last 10)    90.0 LU  t    794s
+[validation] after episode  800: mean   3318.1 LU (unchanged layout   3341.5 LU)  Random 3482.2  Class 2637.6  Dedicated 3834.7
+episode  810/960  mean reduction (last 10)    52.4 LU  t    802s
+episode  820/960  mean reduction (last 10)   107.6 LU  t    811s
+episode  830/960  mean reduction (last 10)    49.1 LU  t    818s
+episode  840/960  mean reduction (last 10)   106.0 LU  t    827s
+episode  850/960  mean reduction (last 10)    45.4 LU  t    835s
+[validation] after episode  850: mean   3317.4 LU (unchanged layout   3341.5 LU)  Random 3480.0  Class 2637.6  Dedicated 3834.7
+episode  860/960  mean reduction (last 10)    29.1 LU  t    843s
+episode  870/960  mean reduction (last 10)    94.9 LU  t    851s
+episode  880/960  mean reduction (last 10)    80.9 LU  t    860s
+episode  890/960  mean reduction (last 10)    61.6 LU  t    869s
+episode  900/960  mean reduction (last 10)    93.2 LU  t    878s
+[validation] after episode  900: mean   3317.6 LU (unchanged layout   3341.5 LU)  Random 3478.0  Class 2637.6  Dedicated 3837.4
+episode  910/960  mean reduction (last 10)    60.8 LU  t    886s
+episode  920/960  mean reduction (last 10)   117.8 LU  t    895s
+episode  930/960  mean reduction (last 10)    47.7 LU  t    904s
+episode  940/960  mean reduction (last 10)    95.7 LU  t    912s
+episode  950/960  mean reduction (last 10)    65.4 LU  t    920s
+[validation] after episode  950: mean   3318.1 LU (unchanged layout   3341.5 LU)  Random 3496.9  Class 2637.6  Dedicated 3819.8
+episode  960/960  mean reduction (last 10)   108.6 LU  t    930s
+[validation] after episode  960: mean   3307.5 LU (unchanged layout   3341.5 LU)  Random 3466.4  Class 2636.4  Dedicated 3819.8
+finished in 15.5 min

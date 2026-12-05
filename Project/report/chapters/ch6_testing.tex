@@ -1,0 +1,75 @@
+% ---------------- CHAPTER 6 ------------------------------------------
+\clearpage
+\chapter{System Testing}
+
+\section{Test Strategy}\label{sec:teststrategy}
+Testing has three parts: checks that the simulator and the baselines are
+correct, a protocol that keeps every test result out of training, and
+sensitivity runs that change the data assumptions.
+\begin{itemize}
+\item \textbf{Temporal hold-out.} Every model trains on January--July 2023
+and every reported number uses August--October 2023 (2,438 non-empty
+waves). The router selects its checkpoint on July, which it does not train
+on.
+\item \textbf{Unseen layout.} The slotting agent never sees the Hybrid
+layout during training, which tests whether its policy transfers.
+\item \textbf{No real test data in slotting.} Layouts are trained and
+selected on RBM samples only, then scored on the real test waves.
+\item \textbf{Common random numbers.} Within a slotting episode, and across
+all methods compared on a layout, the same waves are used, so differences
+are not caused by different samples.
+\item \textbf{Fixed seeds.} Every run is reproducible; the 1,000-evaluation
+slotting comparison is repeated over three seeds.
+\end{itemize}
+
+\section{Functional Test Cases}
+Table~\ref{tab:testcases} lists the checks run on the components.
+
+\begin{longtable}{@{}p{0.35in}p{1.55in}p{1.9in}p{1.8in}@{}}
+  \caption{Functional test cases and outcomes}\label{tab:testcases}\\
+  \toprule
+  \textbf{ID} & \textbf{Test} & \textbf{Expected} & \textbf{Outcome}\\
+  \midrule
+  \endfirsthead
+  \multicolumn{4}{@{}l}{\textit{Table \thetable\ continued}}\\
+  \toprule
+  \textbf{ID} & \textbf{Test} & \textbf{Expected} & \textbf{Outcome}\\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  T1 & Closed-form distance (Eq.~\ref{eq:dist}) vs Dijkstra on an explicit NetworkX graph & Identical for all stop pairs & Maximum error 0.0 LU: pass\\
+  T2 & Rebuilt graph vs dataset's own plotting code & Same aisles and cross aisles & 3 cross $\times$ 17 picking aisles: pass\\
+  T3 & Exact DP vs OR-Tools on small waves & DP never longer & DP optimal; OR-Tools 10.6\,\% above on a 14-group wave\\
+  T4 & Route coverage: every router visits a copy of every item & All items covered & 39,008 routes (4 routers $\times$ 4 layouts $\times$ 2,438 waves), none incomplete: pass\\
+  T5 & Plackett--Luce log-probability with one swap & Equals single-swap categorical log-probability & Equal (checked numerically): pass\\
+  T6 & Swap move preserves slot counts and sizes & Unchanged totals & Pass by construction (Section~\ref{sec:swap})\\
+  T7 & Coverage rule: all layouts scored on the same items & 2,907 common items; empty waves dropped & 642 waves (6.6\,\%) dropped: pass\\
+  T8 & Batching respects cart capacity & Every cart $\le$ 24 units & Pass by construction: infeasible orders are masked out of the action set\\
+  T9 & Synthetic waves match real wave size & Similar sizes & 10.8 vs 11.9 reference-sizes, 22.0 vs 23.0 units per wave\\
+\end{longtable}
+
+\section{Sensitivity to Data Assumptions}\label{sec:sensitivity}
+Each assumption of Table~\ref{tab:limits} that could change a conclusion was
+varied and the evaluation repeated with the nearest-neighbour router on 800
+test waves. Table~\ref{tab:sens} shows the results.
+
+\begin{table}[!htbp]
+\centering
+\caption{Sensitivity of the conclusions to the data assumptions}\label{tab:sens}
+\small
+\begin{tabular}{@{}p{1.55in}p{1.95in}p{2.15in}@{}}\toprule
+\textbf{Check} & \textbf{Ranking of provided layouts (best first)} & \textbf{SA-1000 route cut (\%)}\\\midrule
+Depot CC-01 (default) & Class, Hybrid, Random, Dedicated & Random 13.1, Class 2.1, Dedicated 8.8, Hybrid 1.1\\
+Depot LC-01 & Class, Hybrid, Random, Dedicated & Random 17.1, Class 2.8, Dedicated 12.4, Hybrid 0.4\\
+Depot RC-01 & Class, Hybrid, Random, Dedicated & Random 9.0, Class 2.1, Dedicated 6.9, Hybrid 0.6\\
+$z$ = floor (200 LU per floor) & Hybrid, Class, Random, Dedicated & --\\
+Each layout on its own items & Class, Hybrid, Random, Dedicated & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ranking of the layouts and the fact that annealing improves every layout
+do not depend on the depot, the coverage rule or the reading of $z$. Only
+the order of the two good layouts, Class and Hybrid, changes, and that order
+also depends on the router (Section~\ref{sec:res-routing}).

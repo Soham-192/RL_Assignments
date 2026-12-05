@@ -1,0 +1,22 @@
+train instances 23296  val 300  val NN 3022.7  val S-shape 2806.0
+  it   100 alpha 0.0434 train-len  3046.8 loss 0.0096 t   178s | eval 2886.0
+  it   200 alpha 0.0377 train-len  3320.2 loss 0.0161 t   370s | eval 2876.6
+  it   300 alpha 0.0328 train-len  3456.1 loss 0.0109 t   561s | eval 2796.0
+  it   400 alpha 0.0285 train-len  2992.4 loss 0.0100 t   691s | eval 2783.9
+  it   500 alpha 0.0247 train-len  2875.8 loss 0.0081 t   839s | eval 2758.0
+  it   600 alpha 0.0215 train-len  2620.4 loss 0.0057 t  1010s | eval 2746.5
+  it   700 alpha 0.0187 train-len  2753.9 loss 0.0063 t  1193s | eval 2718.0
+  it   800 alpha 0.0162 train-len  2553.6 loss 0.0055 t  1375s | eval 2723.2
+  it   900 alpha 0.0141 train-len  2545.4 loss 0.0157 t  1516s | eval 2739.6
+  it  1000 alpha 0.0122 train-len  2394.6 loss 0.0077 t  1576s | eval 2741.3
+  it  1100 alpha 0.0106 train-len  2613.1 loss 0.0083 t  1637s | eval 2706.9
+  it  1200 alpha 0.0092 train-len  2686.4 loss 0.0119 t  1701s | eval 2701.1
+  it  1300 alpha 0.0080 train-len  2657.1 loss 0.0080 t  1763s | eval 2711.2
+  it  1400 alpha 0.0070 train-len  2812.4 loss 0.0075 t  1832s | eval 2709.4
+  it  1500 alpha 0.0061 train-len  2854.4 loss 0.0065 t  1892s | eval 2713.9
+  it  1600 alpha 0.0053 train-len  2575.3 loss 0.0057 t  1952s | eval 2716.9
+  it  1700 alpha 0.0046 train-len  2497.1 loss 0.0068 t  2015s | eval 2701.8
+  it  1800 alpha 0.0040 train-len  2832.1 loss 0.0112 t  2080s | eval 2694.2
+  it  1900 alpha 0.0034 train-len  2378.2 loss 0.0071 t  2136s | eval 2703.1
+  it  1999 alpha 0.0030 train-len  2756.1 loss 0.0095 t  2190s | eval 2701.2
+best validation mean length 2694.233333333333

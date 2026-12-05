@@ -1,0 +1,134 @@
+{
+ "timing_ms_per_wave": {
+  "S-shape": 0.802429037509791,
+  "Largest-gap": 0.8018612631338512,
+  "Nearest-neighbour": 0.19916715526853787,
+  "Soft-Q (greedy)": 3.802254712082286,
+  "Soft-Q (best of 16)": 62.089327924825135,
+  "Optimum (DP / OR-Tools, 8 procs)": 141.46452538232518
+ },
+ "sensitivity": {
+  "depot=CC-01": {
+   "mean_length": {
+    "Random": 3478.09,
+    "Class": 2505.1075,
+    "Dedicated": 3545.8075,
+    "Hybrid": 2785.565,
+    "Random + SA-1000": 3020.9625,
+    "Class + SA-1000": 2451.665,
+    "Dedicated + SA-1000": 3235.055,
+    "Hybrid + SA-1000": 2753.7825,
+    "Random + RL-best-of-9": 3328.6175,
+    "Class + RL-best-of-9": 2488.585,
+    "Dedicated + RL-best-of-9": 3411.8025,
+    "Hybrid + RL-best-of-9": 2830.1375
+   },
+   "ranking": [
+    "Class + SA-1000",
+    "Class + RL-best-of-9",
+    "Class",
+    "Hybrid + SA-1000",
+    "Hybrid",
+    "Hybrid + RL-best-of-9",
+    "Random + SA-1000",
+    "Dedicated + SA-1000",
+    "Random + RL-best-of-9",
+    "Dedicated + RL-best-of-9",
+    "Random",
+    "Dedicated"
+   ]
+  },
+  "depot=LC-01": {
+   "mean_length": {
+    "Random": 3626.8125,
+    "Class": 2618.145,
+    "Dedicated": 3759.2725,
+    "Hybrid": 2719.46,
+    "Random + SA-1000": 3006.7075,
+    "Class + SA-1000": 2545.59,
+    "Dedicated + SA-1000": 3293.855,
+    "Hybrid + SA-1000": 2707.4225,
+    "Random + RL-best-of-9": 3438.2675,
+    "Class + RL-best-of-9": 2599.005,
+    "Dedicated + RL-best-of-9": 3635.105,
+    "Hybrid + RL-best-of-9": 2769.085
+   },
+   "ranking": [
+    "Class + SA-1000",
+    "Class + RL-best-of-9",
+    "Class",
+    "Hybrid + SA-1000",
+    "Hybrid",
+    "Hybrid + RL-best-of-9",
+    "Random + SA-1000",
+    "Dedicated + SA-1000",
+    "Random + RL-best-of-9",
+    "Random",
+    "Dedicated + RL-best-of-9",
+    "Dedicated"
+   ]
+  },
+  "depot=RC-01": {
+   "mean_length": {
+    "Random": 3881.4025,
+    "Class": 3050.6125,
+    "Dedicated": 3977.32,
+    "Hybrid": 3281.775,
+    "Random + SA-1000": 3533.425,
+    "Class + SA-1000": 2986.605,
+    "Dedicated + SA-1000": 3702.9325,
+    "Hybrid + SA-1000": 3263.4575,
+    "Random + RL-best-of-9": 3778.8525,
+    "Class + RL-best-of-9": 3018.25,
+    "Dedicated + RL-best-of-9": 3848.3825,
+    "Hybrid + RL-best-of-9": 3328.13
+   },
+   "ranking": [
+    "Class + SA-1000",
+    "Class + RL-best-of-9",
+    "Class",
+    "Hybrid + SA-1000",
+    "Hybrid",
+    "Hybrid + RL-best-of-9",
+    "Random + SA-1000",
+    "Dedicated + SA-1000",
+    "Random + RL-best-of-9",
+    "Dedicated + RL-best-of-9",
+    "Random",
+    "Dedicated"
+   ]
+  },
+  "z=floor (penalty 200 LU/floor)": {
+   "mean_length": {
+    "Random": 5898.915,
+    "Class": 4689.555,
+    "Dedicated": 7743.0375,
+    "Hybrid": 4148.6175
+   },
+   "ranking": [
+    "Hybrid",
+    "Class",
+    "Random",
+    "Dedicated"
+   ]
+  },
+  "coverage=own items (not common set)": {
+   "mean_length": {
+    "Random": 3569.5625,
+    "Class": 2679.8525,
+    "Dedicated": 3950.905,
+    "Hybrid": 2966.0175
+   },
+   "ranking": [
+    "Class",
+    "Hybrid",
+    "Random",
+    "Dedicated"
+   ]
+  }
+ },
+ "n_test_waves": 2438,
+ "n_hist_waves": 2176,
+ "gap_sample": 400,
+ "runtime_s": 1620.8385870456696
+}

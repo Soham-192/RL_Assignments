@@ -1,0 +1,193 @@
+% ---------------- CHAPTER 2 ------------------------------------------
+\clearpage
+\chapter{Literature Survey}
+
+The survey covers five areas that meet in this project: warehouse order
+picking and the dataset used, picker routing, storage assignment, order
+batching, and RL and energy-based methods for combinatorial decisions.
+Table~\ref{tab:litsummary} summarises the works that shape the design.
+
+\section{Warehouse Order Picking and the Dataset}
+Masae et al.\ \cite{masae2020} review order picker routing, classify exact
+and heuristic routing policies, and confirm travel distance as the standard
+objective. Boysen et al.\ \cite{boysen2019} survey warehousing in the
+e-commerce era and show that small, frequent orders make storage, batching
+and routing decisions more important and more tightly linked. De Assis et
+al.\ \cite{deassis2025} publish the footwear dataset used here so that
+storage strategies and routing methods can be compared on real data. Gomez
+Gnone et al.\ \cite{gomez2025} use the same warehouse to compare random,
+class-based, dedicated and hybrid storage and find that dedicated and hybrid
+storage give the shortest travel; they note that the link between storage
+policy and route optimisation has received little attention in real
+settings. Neither paper optimises routing or learns a policy.
+
+\section{Picker Routing}
+Optimal picker routes in rectangular warehouses can be computed exactly.
+Roodbergen and de Koster \cite{roodbergen2001} extend the S-shape and
+largest-gap heuristics to layouts with several cross aisles; these remain
+the practical standard and are the baselines here. Dunn
+\cite{dunn2026exact} gives mixed-integer formulations for single-block and
+two-block layouts with \emph{scattered storage}, where an item is stocked in
+several locations and the picker also chooses which one to visit, as in this
+dataset. For small instances the Held--Karp dynamic programme
+\cite{heldkarp1962} gives the exact optimum; general solvers such as
+OR-Tools \cite{ortools} handle larger ones heuristically.
+
+Learned routing started with pointer networks trained by policy gradients
+for the travelling salesman problem \cite{bello2016}. Kool et al.\
+\cite{kool2019} replaced them with an attention encoder that scores
+candidate next nodes, the pattern adopted here for a variable-size action
+set, and RL4CO \cite{berto2025} benchmarks such methods across problems.
+Mazyavkina et al.\ \cite{mazyavkina2021} note that learned policies pay off
+when instances come from a stable distribution and decisions must be fast,
+and Wu et al.\ \cite{wu2024} name generalisation to unseen instance
+distributions as the main weakness of neural routing solvers. In warehouses,
+Dunn et al.\ \cite{dunn2024drl} train an attention policy with RL for picker
+routing and compare it with heuristics, and Luttmann and Xie
+\cite{luttmann2025} learn routing in mixed-shelves warehouses where items
+are stored in several locations. Both evaluate on generated instances.
+
+\section{Storage Assignment}
+Rojas Reyes et al.\ \cite{rojas2019} review the storage location assignment
+problem and classify turnover-based, class-based and correlated policies;
+correlated policies place products that are ordered together close to each
+other, which is the information the demand model of this project captures.
+Diefenbach et al.\ \cite{diefenbach2024} optimise storage jointly with the
+routing strategy, and Prunet et al.\ \cite{prunet2025} solve the integrated
+storage assignment and picker routing problem exactly by branch-cut-and-price,
+showing that full integration stays hard beyond medium-sized instances.
+Because the assignment is combinatorial, metaheuristics such as simulated
+annealing \cite{kirkpatrick1983}, which accepts worse solutions with
+Boltzmann probability, are widely used. On the learning side, Waubert de
+Puiseau et al.\ \cite{waubert2022} train a deep RL agent for dynamic storage
+assignment on one year of historical data, and Zhang et al.\
+\cite{zhang2026} learn storage selection and AGV dispatching jointly with
+multi-task PPO.
+
+\section{Order Batching}
+De Koster et al.\ \cite{dekoster1999} compare seed and savings algorithms
+for order batching and show that the batching rule interacts with the
+routing method; the seed heuristic is a baseline here. Cals et al.\
+\cite{cals2021} apply deep RL to online order batching and picker
+assignment on simulated order streams.
+
+\section{Energy-Based Models and Energy-Based Policies}
+Song and Kingma \cite{song2021ebm} review how EBMs are trained, from maximum
+likelihood with Markov chain Monte Carlo, including contrastive divergence
+\cite{hinton2002} and its persistent form \cite{tieleman2008}, to
+sampling-free methods. Haarnoja et al.\ \cite{haarnoja2017} proposed soft
+Q-learning, where the optimal maximum-entropy policy is an energy-based
+distribution over actions, and later showed that such policies compose by
+adding Q-functions \cite{haarnoja2018}. Zhang and Di Ventra
+\cite{zhang2025annealer} train a network to represent the Boltzmann
+distribution of a black-box combinatorial objective and compare it with
+simulated annealing, which links energy-based modelling, policy-gradient
+estimation and the search baseline used in this work. PPO
+\cite{schulman2017} is the policy-gradient method used for the slotting and
+batching agents.
+
+\section{Summary of the Surveyed Work}
+\begin{longtable}{@{}p{0.22in}p{1.0in}p{1.45in}p{1.15in}p{1.6in}@{}}
+  \caption{Key related work and what it leaves open for this project}\label{tab:litsummary}\\
+  \toprule
+  \textbf{No.} & \textbf{Work} & \textbf{Approach} & \textbf{Data / setting} & \textbf{Limitation for this project}\\
+  \midrule
+  \endfirsthead
+  \multicolumn{5}{@{}l}{\textit{Table \thetable\ continued}}\\
+  \toprule
+  \textbf{No.} & \textbf{Work} & \textbf{Approach} & \textbf{Data / setting} & \textbf{Limitation for this project}\\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  1 & de Assis et al.\ \cite{deassis2025} & Publishes WMS data and four layouts & Real footwear warehouse, 2023 & No routing, no learning; navigation file has no edges\\
+  2 & Gomez Gnone et al.\ \cite{gomez2025} & Compares four storage policies & Same warehouse & Fixed policies; routing not optimised\\
+  3 & Roodbergen, de Koster \cite{roodbergen2001} & S-shape, largest-gap for multiple cross aisles & Generated layouts & One location per item assumed\\
+  4 & Dunn \cite{dunn2026exact} & Exact MIP routing with scattered storage & Generated instances & Exact solve time grows with wave size\\
+  5 & Kool et al.\ \cite{kool2019} & Attention policy, REINFORCE & Random TSP/VRP & Fixed node set; no choice among copies\\
+  6 & Dunn et al.\ \cite{dunn2024drl} & DRL picker routing & Generated warehouses & Not real waves; storage fixed\\
+  7 & Luttmann, Xie \cite{luttmann2025} & Learned mixed-shelves routing & Generated instances & Routing only; no slotting or demand model\\
+  8 & Prunet et al.\ \cite{prunet2025} & Exact joint storage + routing (BCP) & Benchmark instances & Medium size only; no learning\\
+  9 & Waubert de Puiseau et al.\ \cite{waubert2022} & DRL storage assignment & One year of real data & Historical demand only; routing not learned\\
+  10 & Zhang et al.\ \cite{zhang2026} & Multi-task PPO, storage + AGVs & AGV system (simulated) & Not picker-to-parts; no demand model\\
+  11 & de Koster et al.\ \cite{dekoster1999} & Seed and savings batching & Simulated orders & Heuristic; not learned\\
+  12 & Cals et al.\ \cite{cals2021} & DRL online batching & Simulated order streams & Not compared with a real warehouse's waves\\
+  13 & Haarnoja et al.\ \cite{haarnoja2017} & Soft Q-learning, Boltzmann policy & Continuous control & Not applied to picker routing\\
+  14 & Song, Kingma \cite{song2021ebm} & Training EBMs (CD, MCMC) & General & Not used as a demand generator for slotting\\
+  15 & Zhang, Di Ventra \cite{zhang2025annealer} & Neural Boltzmann sampler vs SA & Black-box CO & No warehouse application\\
+\end{longtable}
+
+\section{Literature Gaps}\label{sec:gaps}
+Reading the surveyed work against the problem of this project gives six
+gaps.
+\begin{description}
+\item[G1] \textbf{Decisions learned in isolation.} Learned methods address
+routing \cite{dunn2024drl,luttmann2025}, storage
+\cite{waubert2022,zhang2026} or batching \cite{cals2021} on their own.
+Integrated treatments are exact \cite{prunet2025} or compare fixed storage
+policies \cite{gomez2025}. No work learns all three decisions on one real
+warehouse and splits the saving between them.
+\item[G2] \textbf{Scattered storage in learned routing.} Neural routing
+solvers \cite{bello2016,kool2019,berto2025} assume one node per stop. Where
+items have several locations \cite{luttmann2025,dunn2026exact}, learned
+routes are not measured against the exact optimum on real waves.
+\item[G3] \textbf{No generative demand model for slotting.} Storage is
+optimised on historical or hand-specified demand
+\cite{waubert2022,rojas2019}. A model that captures which products are
+ordered together and generates new waves for training and selecting layouts
+has not been used.
+\item[G4] \textbf{Weak tests of generalisation.} Learned routers are tested
+on instances from the training distribution \cite{wu2024,dunn2024drl}.
+Testing on later, unseen months and on a layout never seen in training is
+rare.
+\item[G5] \textbf{RL versus search at equal budget.} RL slotting is seldom
+compared with simulated annealing using the same moves and the same number
+of layout evaluations, so it is unclear when RL is worth using.
+\item[G6] \textbf{An unused real dataset.} The footwear dataset
+\cite{deassis2025} has only been used to compare fixed storage policies
+\cite{gomez2025}. Its gaps (navigation points without edges, unstated units,
+no depot) are undocumented, so no reproducible simulator exists for it.
+\end{description}
+
+\section{Literature Gap Summary}
+Table~\ref{tab:gapsummary} maps each gap to the part of this project that
+addresses it and to the result that shows it.
+
+\begin{table}[!htbp]
+\centering
+\caption{Literature gap summary}\label{tab:gapsummary}
+\small
+\begin{tabular}{@{}p{0.35in}p{1.75in}p{2.0in}p{1.3in}@{}}\toprule
+\textbf{Gap} & \textbf{What is missing} & \textbf{How this project addresses it} & \textbf{Where shown}\\\midrule
+G1 & Joint learning of slotting, batching and routing on real data & Three RL agents on one simulator; saving split into routing and slotting parts & Sections \ref{sec:res-slot}, \ref{sec:res-batch}, \ref{sec:res-combined}\\
+G2 & Learned routing with several copies per item, checked against the optimum & Soft-Q router chooses copy and order; gap to Held--Karp optimum & Section \ref{sec:res-routing}\\
+G3 & Generative demand model for slotting & RBM trained on waves; its samples are the slotting agent's training and selection demand & Sections \ref{sec:res-demand}, \ref{sec:res-slot}\\
+G4 & Tests on unseen periods and layouts & Train Jan--Jul, test Aug--Oct 2023; Hybrid layout held out from PPO training & Sections \ref{sec:teststrategy}, \ref{sec:res-slot}\\
+G5 & RL vs SA at equal budget & SA at 10/100/1,000 evaluations; PPO as proposal inside SA & Section \ref{sec:res-slot}\\
+G6 & Simulator for the footwear dataset & Navigation graph rebuilt and verified; every assumption tested & Sections \ref{sec:datalim}, \ref{sec:sensitivity}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Novelty of the Work}
+To our knowledge, the following are new:
+\begin{enumerate}
+\item \textbf{One pipeline for three decisions on real data.} Slotting,
+batching and routing each have an RL agent, all evaluated on the same
+simulator and on months none of them saw, with the saving split between the
+decisions.
+\item \textbf{Energy at three levels.} An RBM over wave contents generates
+the demand on which the slotting agent trains, so no future data is used;
+the router's policy is a Boltzmann distribution over actions; and simulated
+annealing samples layouts from a Boltzmann distribution over cost.
+\item \textbf{Soft Q-learning for scattered-storage picker routing.} An
+attention network scores candidate stops, chooses both the copy and the
+order, and is measured against the exact dynamic-programming optimum on real
+waves.
+\item \textbf{A capacity- and replication-preserving swap move} for
+references stored in many locations, and the PPO slotting policy used as a
+learned proposal distribution inside simulated annealing.
+\item \textbf{A documented, verified simulator} for the de Assis et al.\
+dataset, with every data assumption named and checked for its effect on the
+conclusions.
+\end{enumerate}

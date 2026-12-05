@@ -1,0 +1,39 @@
+{
+ "rbm_vs_test": {
+  "wave_refs_mean_real": 6.502747058868408,
+  "wave_refs_mean_synth": 6.1677,
+  "wave_refs_KS": 0.038827551020408135,
+  "freq_pearson": 0.9738061765842209,
+  "cooc_pearson": 0.9527584743999651,
+  "cov_pearson": 0.8748336082038292,
+  "top200_pairs_pearson": 0.8979038525858338
+ },
+ "independent_vs_test": {
+  "wave_refs_mean_real": 6.502747058868408,
+  "wave_refs_mean_synth": 5.90215,
+  "wave_refs_KS": 0.19102378335949766,
+  "freq_pearson": 0.9778727699302073,
+  "cooc_pearson": 0.9178112146464219,
+  "cov_pearson": -0.007354121511048191,
+  "top200_pairs_pearson": 0.853062338393074
+ },
+ "train_vs_test": {
+  "wave_refs_mean_real": 6.502747058868408,
+  "wave_refs_mean_synth": 5.9171671867370605,
+  "wave_refs_KS": 0.06415797002072021,
+  "freq_pearson": 0.9776800870895386,
+  "cooc_pearson": 0.9590571522712708,
+  "cov_pearson": 0.8777675032615662,
+  "top200_pairs_pearson": 0.9231643080711365
+ },
+ "units_per_wave": {
+  "real_mean": 23.04984301412873,
+  "synth_mean": 21.99267590897201,
+  "KS": 0.1069516037566559
+ },
+ "reference_sizes_per_wave": {
+  "real_mean": 11.883830455259027,
+  "synth_mean": 10.790269421919959,
+  "KS": 0.12403265618205273
+ }
+}

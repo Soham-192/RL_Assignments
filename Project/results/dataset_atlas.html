@@ -1,0 +1,677 @@
+<title>Footwear Warehouse Dataset Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (≈ 1000px) of numbered "plates", each a figure with a short lead and caption.
+   Warehouse-floor feel: cool blue-grey neutrals, rack-label mono for codes, one blue accent from the chart palette. */
+:root {
+  --bg: #f5f7f9; --surface: #ffffff; --surface-2: #eef1f4;
+  --ink: #111820; --ink-2: #46505c; --muted: #6c7682; --line: #dbe0e6; --grid: #e8ecf0;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s1-soft: #b7d3f6;
+  --q0: #eef1f4; --q1: #cde2fb; --q2: #9ec5f4; --q3: #6da7ec; --q4: #3987e5; --q5: #256abf; --q6: #184f95; --q7: #0d366b;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111417; --surface: #181c20; --surface-2: #22272d;
+  --ink: #eef1f4; --ink-2: #b9c0c8; --muted: #8b949e; --line: #2e343b; --grid: #262b31;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s1-soft: #1c5cab;
+  --q0: #22272d; --q1: #104281; --q2: #184f95; --q3: #1c5cab; --q4: #256abf; --q5: #3987e5; --q6: #6da7ec; --q7: #b7d3f6;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111417; --surface: #181c20; --surface-2: #22272d;
+  --ink: #eef1f4; --ink-2: #b9c0c8; --muted: #8b949e; --line: #2e343b; --grid: #262b31;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s1-soft: #1c5cab;
+  --q0: #22272d; --q1: #104281; --q2: #184f95; --q3: #1c5cab; --q4: #256abf; --q5: #3987e5; --q6: #6da7ec; --q7: #b7d3f6;
+  color-scheme: dark; }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 48px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.08; font-weight: 700; }
+h2 { font-size: 24px; font-weight: 700; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 14px; }
+header .lead { color: var(--ink-2); font-size: 17px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+.toc a { color: var(--s1); text-decoration: none; } .toc a:hover { text-decoration: underline; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.stat { padding: 14px 12px 14px 0; display: grid; gap: 2px; }
+.stat b { font-family: var(--font-display); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--ink-2); }
+
+section { display: grid; gap: 18px; scroll-margin-top: 16px; }
+.sec-head { display: grid; gap: 6px; }
+.sec-head p { color: var(--ink-2); }
+.part { display: grid; gap: 40px; }
+.part-title { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.part-title h2 { font-size: 28px; }
+
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+figcaption { font-size: 13.5px; color: var(--ink-2); max-width: 80ch; }
+figcaption b { color: var(--ink); font-weight: 600; }
+.fig-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px; }
+.scroll { overflow-x: auto; }
+svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+svg text { font-family: var(--font-body); }
+.ax { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.gl { stroke: var(--grid); stroke-width: 1; }
+.base { stroke: var(--ink-2); stroke-width: 1; }
+.ann { fill: var(--ink); font-size: 12px; font-weight: 500; }
+.ann-2 { fill: var(--ink-2); font-size: 11px; }
+.hit { fill: transparent; cursor: default; }
+.hit:hover + .hl, .hit:hover { fill: var(--ink); fill-opacity: 0.05; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .mono { white-space: nowrap; }
+.pill { display: inline-block; font-family: var(--font-mono); font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.pill.use { background: var(--s1-soft); color: var(--ink); }
+
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: 500 13px var(--font-body); background: var(--surface); color: var(--ink-2); border: 0; border-right: 1px solid var(--line); padding: 6px 12px; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg button:focus-visible, a:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.map-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.ramp { display: flex; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); }
+.ramp i { width: 22px; height: 10px; display: inline-block; border-radius: 2px; }
+.ramp span { margin: 0 6px; }
+
+.hbars { display: grid; gap: 8px; }
+.hbar { display: grid; grid-template-columns: 150px 1fr 54px; gap: 10px; align-items: center; font-size: 13.5px; }
+.hbar .track { height: 14px; background: var(--surface-2); border-radius: 0 4px 4px 0; position: relative; }
+.hbar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; background: var(--s1-soft); }
+.hbar.key .fill { background: var(--s1); }
+.hbar .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.stack100 { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; align-items: center; font-size: 13.5px; }
+.stack100 .bar { display: flex; gap: 2px; height: 26px; }
+.stack100 .bar div { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #fff; border-radius: 2px; }
+
+.callouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+.callout { border-left: 3px solid var(--s1); padding: 4px 0 4px 14px; display: grid; gap: 4px; font-size: 14px; color: var(--ink-2); }
+.callout h3 { color: var(--ink); font-size: 15px; }
+
+/* diagrams */
+svg.dia { width: 100%; min-width: 860px; height: auto; display: block; }
+.dia .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.dia .file { fill: var(--surface-2); stroke: var(--line); }
+.dia .proc { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.2; }
+.dia .obj { fill: var(--s1-soft); stroke: var(--s1); stroke-width: 1.2; fill-opacity: 0.55; }
+.dia .rl { fill: var(--surface); stroke: var(--s1); stroke-width: 2; }
+.dia .unused { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+.dia .t { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
+.dia .tm { fill: var(--ink); font-size: 12px; font-family: var(--font-mono); font-weight: 500; }
+.dia .s { fill: var(--ink-2); font-size: 11px; }
+.dia .lab { fill: var(--ink-2); font-size: 10.5px; font-style: italic; }
+.dia .col { fill: var(--muted); font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.08em; }
+.dia .ar { stroke: var(--ink-2); stroke-width: 1.3; fill: none; }
+.dia .ar-k { stroke: var(--s1); stroke-width: 1.6; fill: none; }
+.dia .ah { fill: var(--ink-2); } .dia .ah-k { fill: var(--s1); }
+.dia .band { fill: var(--surface-2); }
+.dia .halo { stroke: var(--surface); stroke-width: 6; fill: none; }
+
+.timeline { display: grid; grid-template-columns: 170px repeat(10, 1fr); gap: 3px; font-size: 12.5px; min-width: 640px; }
+.timeline .h { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-align: center; }
+.timeline .r { color: var(--ink); font-weight: 500; padding-right: 8px; align-self: center; }
+.timeline .c { height: 22px; border-radius: 2px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-size: 10.5px; color: #fff; font-weight: 600; }
+.timeline .tr { background: var(--s1); } .timeline .va { background: var(--s2); } .timeline .te { background: var(--s3); }
+
+#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.4; padding: 7px 10px; border-radius: 5px; max-width: 260px; opacity: 0; transition: opacity .08s; }
+#tip b { font-weight: 600; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+@media (max-width: 560px) { .hbar { grid-template-columns: 96px 1fr 48px; } .stack100 { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { #tip { transition: none; } }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">RL project · data atlas · de Assis et al. (2025) footwear order-picking dataset</div>
+  <h1>What is in the warehouse dataset, and how it reaches the agents</h1>
+  <p class="lead">Ten months of picking at a footwear manufacturer's warehouse (5 Jan – 19 Oct 2023): every customer order line, the picking wave it went out in, the rack it was taken from, plus four alternative storage layouts. Part 1 looks at the data. Part 2 follows it through <code>src/whrl</code> into the RBM, the soft-Q router and the two PPO agents.</p>
+  <nav class="toc" aria-label="Contents">
+    <a href="#files">The files</a><a href="#map">Warehouse map</a><a href="#time">Time &amp; split</a><a href="#waves">Wave anatomy</a><a href="#demand">Demand concentration</a><a href="#layouts">Layouts</a><a href="#pipeline">Pipeline</a><a href="#journey">One wave's journey</a><a href="#consumers">Who uses what</a>
+  </nav>
+</header>
+
+<div class="stats" aria-label="Dataset at a glance">
+  <div class="stat"><b>122,370</b><span>customer order lines</span></div>
+  <div class="stat"><b>32,634</b><span>orders, 588 customers</span></div>
+  <div class="stat"><b>9,707</b><span>picking waves (carts)</span></div>
+  <div class="stat"><b>215,192</b><span>pick lines in waves</span></div>
+  <div class="stat"><b>208</b><span>shoe references</span></div>
+  <div class="stat"><b>2,292</b><span>rack locations → 466 pick stops</span></div>
+  <div class="stat"><b>4</b><span>storage layouts to compare</span></div>
+  <div class="stat"><b>178</b><span>working days, Jan – Oct 2023</span></div>
+</div>
+
+<div class="part">
+<div class="part-title"><span class="eyebrow">Part 1</span><h2>Understanding the data</h2></div>
+
+<section id="files">
+  <div class="sec-head"><h3>The files</h3><p>Ten CSVs and four floor drawings. Two files describe <em>demand</em> (what was ordered and picked), three describe the <em>building</em>, and four describe <em>where stock sits</em>. Only <code>Product.csv</code> is unused by the pipeline.</p></div>
+  <figure>
+    <div class="scroll"><table>
+      <thead><tr><th>File</th><th>Rows</th><th>One row is…</th><th>Key columns</th><th>Read by</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">Picking_Wave.csv</td><td class="num">215,192</td><td>one unit-line picked in a wave, with the rack it came from</td><td class="mono">waveNumber, reference, Size, quantityToPick, locations</td><td><span class="pill use">data.py</span></td></tr>
+        <tr><td class="mono">Customer_Order.csv</td><td class="num">122,370</td><td>one order line (reference × size × qty), stamped with time and wave</td><td class="mono">orderNumber, Reference, Size, quantity, creationDate, waveNumber</td><td><span class="pill use">data.py</span> <span class="pill use">batching.py</span></td></tr>
+        <tr><td class="mono">Storage_Location.csv</td><td class="num">2,292</td><td>a rack location code and its x, y, z coordinates</td><td class="mono">originalLocation, x, y, z</td><td><span class="pill use">data.py</span></td></tr>
+        <tr><td class="mono">Support_Points_Navigation.csv</td><td class="num">44 pts</td><td>aisle intersection (x, y, z) + label; stored on one line with no line breaks</td><td class="mono">LC-01…17, CC-01…17, RC-…</td><td><span class="pill use">data.py</span> (regex)</td></tr>
+        <tr><td class="mono">Random / Class_Based / Dedicated / Hybrid _Storage.csv</td><td class="num">2,292 each</td><td>a location with its 18 slots, each <code>"ref;size"</code></td><td class="mono">Location, [ABCCOD|XYZCOD], col_1…col_18</td><td><span class="pill use">data.py</span></td></tr>
+        <tr><td class="mono">Product.csv</td><td class="num">208</td><td>a reference with its ABC class (all sector PF)</td><td class="mono">Reference, ABCCOD, Sector</td><td><span class="pill">not used</span></td></tr>
+        <tr><td class="mono">Layout_Z1…Z4 .svg/.pdf, Full layout.dwg</td><td class="num">—</td><td>floor drawings, one per rack level</td><td>—</td><td><span class="pill">reference only</span></td></tr>
+      </tbody>
+    </table></div>
+    <figcaption><b>A trap in the README:</b> it says the 18 slot cells are <code>product;quantity</code>, but the second field holds US shoe sizes (4.0–16.0), so <code>data.py</code> parses them as <code>reference;size</code>. Coordinates are called metres, but bays sit 16 units apart over a 1,500-unit span, so the code works in layout units (LU) and treats 1 LU ≈ 0.1 m only as a rough guide.</figcaption>
+  </figure>
+</section>
+
+<section id="map">
+  <div class="sec-head"><h3>The warehouse floor</h3><p>The 2,292 locations collapse to <b>466 pick stops</b>: both rack faces on a picking aisle and all four rack levels (z) share one stop. Seventeen picking aisles run between three cross aisles (LC, CC, RC). The depot is assumed at <span class="mono">CC-01</span>, since the dataset does not give one. The map below is rotated: aisles run top to bottom and the depot sits on the left.</p></div>
+  <figure>
+    <div class="fig-title">
+      <h3 id="map-title">Units picked per stop: historical picks</h3>
+      <div class="seg" role="group" aria-label="Choose what the map shows" id="mapSeg"></div>
+    </div>
+    <div class="scroll"><svg class="chart" id="mapSvg" role="img" aria-label="Map of the 466 pick stops coloured by units picked"></svg></div>
+    <div class="map-foot">
+      <div class="ramp" id="ramp"></div>
+      <div id="mapStat"></div>
+    </div>
+    <figcaption><b>Historical picks</b> uses the rack each line was actually taken from (<code>Picking_Wave.locations</code>). For a layout, each item's total demand is spread evenly over every stop where that layout stores the item, so the map shows where that layout <em>would</em> send pickers. The figure on the right is the demand-weighted mean shortest-path walk from the depot to a unit. <b>Historically, the 126 stops in the seven aisles nearest the depot supplied 0% of picks</b>, while the layouts would place 16–35% of demand there. That gap is why every layout beats the historical walk, and why the slotting agent has room to move fast-movers forward. Picks from 22 location codes without coordinates are left off the map.</figcaption>
+  </figure>
+</section>
+
+<section id="time">
+  <div class="sec-head"><h3>Time, and the train / test split</h3><p>Every wave gets the month of its earliest order. Jan–Jul is used for training, Aug–Oct is held out. The routing agent additionally keeps July aside for model selection.</p></div>
+  <div class="grid2">
+    <figure>
+      <h3>Waves per month</h3>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Train (Jan–Jun)</span><span><i style="background:var(--s2)"></i>Validation for the router (Jul)</span><span><i style="background:var(--s3)"></i>Test (Aug–Oct)</span></div>
+      <svg class="chart" id="cMonth" role="img" aria-label="Waves per month, January to October 2023"></svg>
+      <figcaption>7,159 training waves and 2,548 test waves. May is the busiest month (1,346 waves). October stops on the 19th.</figcaption>
+    </figure>
+    <figure>
+      <h3>When orders are created (hour of day)</h3>
+      <svg class="chart" id="cHour" role="img" aria-label="Orders by hour of creation"></svg>
+      <figcaption>38% of orders are stamped 07:00–07:59, which looks like a morning batch upload rather than real arrival times. That is why batching works per day, not on arrival times. Orders arrive Monday to Friday, with almost none at weekends.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="waves">
+  <div class="sec-head"><h3>Anatomy of a wave</h3><p>A wave is one picker's cart trip. It bundles lines from one or more orders. For routing, the code reduces a wave to a set of <b>items</b>, each a (reference, size) pair with a unit count.</p></div>
+  <div class="grid2">
+    <figure>
+      <h3>Units per wave</h3>
+      <svg class="chart" id="cUnits" role="img" aria-label="Histogram of units per wave with a spike at 24"></svg>
+      <figcaption><b>61% of waves hold exactly 24 units</b> (75% if counted from the order file). That is the cart capacity, which the batching agent uses as <code>Q = 24</code>.</figcaption>
+    </figure>
+    <figure>
+      <h3>Distinct items per wave</h3>
+      <div class="legend"><span><i style="background:var(--s1-soft)"></i>As recorded</span><span><i style="background:var(--s1)"></i>After the common-item filter</span></div>
+      <svg class="chart" id="cItems" role="img" aria-label="Distinct items per wave, before and after filtering to items held by all four layouts"></svg>
+      <figcaption>Median 10 items, maximum 25. The filter keeps only items stored in all four layouts, so every layout is judged on the same picks. It removes some items from most waves and empties 642 waves completely.</figcaption>
+    </figure>
+    <figure>
+      <h3>Orders per wave</h3>
+      <svg class="chart" id="cOrders" role="img" aria-label="Number of orders per wave"></svg>
+      <figcaption>38% of waves serve a single order; the rest mix up to 15+ orders. 12% of orders are larger than a cart and are split across several waves. Half of all orders are 1–2 units, and the largest 1% exceed 78 units.</figcaption>
+    </figure>
+    <figure>
+      <h3>Units picked by US size</h3>
+      <svg class="chart" id="cSizes" role="img" aria-label="Units picked by US shoe size"></svg>
+      <figcaption>Sizes 9–11 dominate. A further 13,380 units are recorded on a millimetre scale (215–305 mm) and are left off this chart. The code treats each (reference, size) pair as its own item, so one model can be stored in many places.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="demand">
+  <div class="sec-head"><h3>How concentrated is demand?</h3><p>Slotting only pays off if a few products carry most of the picks. They do, which is why the PPO slotting agent re-slots only the top 30 references.</p></div>
+  <div class="grid2">
+    <figure>
+      <h3>Cumulative share of units by reference rank</h3>
+      <svg class="chart" id="cPareto" role="img" aria-label="Pareto curve: top 30 of 198 references carry 67 percent of units"></svg>
+      <figcaption>198 references were picked. The top 30 carry <b>67% of units</b> (about 60% on Jan–Jul only, which is what <code>s4_slotting.py</code> uses). The single top reference, <span class="mono">8N10W9</span>, carries 8.4%.</figcaption>
+    </figure>
+    <figure>
+      <h3>The supplied ABC classes vs. real demand</h3>
+      <div class="legend"><span><i style="background:var(--s1)"></i>A</span><span><i style="background:var(--s2)"></i>B</span><span><i style="background:var(--s3)"></i>C</span></div>
+      <div class="stack100" id="abc"></div>
+      <figcaption>In <code>Product.csv</code>, class A is 21% of references but only 41% of units. Class C still brings in 30%. The labels are much weaker than the real demand curve on the left, so the project ranks references by its own Jan–Jul counts.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="layouts">
+  <div class="sec-head"><h3>The four storage layouts</h3><p>Each layout fills the same 2,292 locations × 18 slots = 41,256 slots differently. They disagree on <em>which</em> items they stock, so the code compares them only on items that all four hold.</p></div>
+  <div class="grid2">
+    <figure>
+      <h3>Share of picked units each layout can serve</h3>
+      <div class="hbars" id="cov"></div>
+      <figcaption>The common set covers 2,907 items and 83.5% of picked units. Waves are re-mapped onto each layout using only these items.</figcaption>
+    </figure>
+    <figure>
+      <h3>How each layout fills a location</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Layout</th><th>Distinct items</th><th>Refs per location</th><th>Dropped locs</th></tr></thead>
+        <tbody>
+          <tr><td>Random</td><td class="num">2,980</td><td class="num">8.8</td><td class="num">0</td></tr>
+          <tr><td>Class-based (ABC)</td><td class="num">7,062</td><td class="num">16.3</td><td class="num">49</td></tr>
+          <tr><td>Dedicated (XYZ)</td><td class="num">3,245</td><td class="num">5.3</td><td class="num">48</td></tr>
+          <tr><td>Hybrid</td><td class="num">3,532</td><td class="num">14.4</td><td class="num">48</td></tr>
+        </tbody>
+      </table></div>
+      <figcaption>Dedicated puts one reference in a whole location (all 18 slots). Class-based mixes 16 references per location and even holds references that were never picked. "Dropped locs" are location codes with no coordinates in <code>Storage_Location.csv</code>.</figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+
+<div class="part">
+<div class="part-title"><span class="eyebrow">Part 2</span><h2>How the data is fed to the code</h2></div>
+
+<section id="pipeline">
+  <div class="sec-head"><h3>Stage 1: <code>data.build_dataset()</code> turns the CSVs into one <code>Dataset</code> object</h3><p>Every script starts with <code>ds = build_dataset()</code>. The first call parses and cleans everything and caches the result to <code>results/cache/dataset.pkl</code>. Later calls just unpickle it.</p></div>
+  <figure>
+    <div class="scroll">
+    <svg class="dia" viewBox="0 -30 1000 500" role="img" aria-label="Data flow from raw CSV files through build_dataset processing steps into the fields of the Dataset object">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+      </defs>
+      <text class="col" x="0" y="14">RAW FILES</text>
+      <text class="col" x="300" y="14">data.py — WHAT HAPPENS</text>
+      <text class="col" x="730" y="14">Dataset FIELD</text>
+
+      <!-- files -->
+      <g>
+        <rect class="file" x="0" y="28" width="240" height="52" rx="4"/><text class="tm" x="12" y="50">Picking_Wave.csv</text><text class="s" x="12" y="68">215,192 pick lines</text>
+        <rect class="file" x="0" y="98" width="240" height="52" rx="4"/><text class="tm" x="12" y="120">Customer_Order.csv</text><text class="s" x="12" y="138">order lines + creationDate</text>
+        <rect class="file" x="0" y="168" width="240" height="52" rx="4"/><text class="tm" x="12" y="190">Support_Points_Navigation</text><text class="s" x="12" y="208">44 aisle crossings, one line</text>
+        <rect class="file" x="0" y="238" width="240" height="52" rx="4"/><text class="tm" x="12" y="260">Storage_Location.csv</text><text class="s" x="12" y="278">2,292 locations with x, y, z</text>
+        <rect class="file" x="0" y="308" width="240" height="52" rx="4"/><text class="tm" x="12" y="330">4 × *_Storage.csv</text><text class="s" x="12" y="348">location × 18 "ref;size" slots</text>
+        <rect class="unused" x="0" y="400" width="240" height="44" rx="4"/><text class="tm" x="12" y="420" style="fill:var(--muted)">Product.csv</text><text class="s" x="12" y="436">ABC labels; not read</text>
+      </g>
+      <!-- process -->
+      <g>
+        <rect class="proc" x="300" y="28" width="360" height="52" rx="4"/><text class="t" x="314" y="50">Group lines by wave; key = (reference, size)</text><text class="s" x="314" y="68">sum units per item → 7,170 item ids in total</text>
+        <rect class="proc" x="300" y="98" width="360" height="52" rx="4"/><text class="t" x="314" y="120">Wave date = earliest order in the wave</text><text class="s" x="314" y="138">month ≤ 7 → "train", else "test"</text>
+        <rect class="proc" x="300" y="168" width="360" height="52" rx="4"/><text class="t" x="314" y="190">Regex out "(x, y, z) label" pairs</text><text class="s" x="314" y="208">17 aisle y-values, 3 cross aisles x = 66 / 403 / 686</text>
+        <rect class="proc" x="300" y="238" width="360" height="52" rx="4"/><text class="t" x="314" y="260">Snap each rack to its nearest aisle</text><text class="s" x="314" y="278">(x, aisle y) pairs → 466 pick stops; z ignored</text>
+        <rect class="proc" x="300" y="308" width="360" height="52" rx="4"/><text class="t" x="314" y="330">Split slots into (loc, slot, ref, size) rows</text><text class="s" x="314" y="348">drop locations without coordinates; attach stop id</text>
+        <rect class="proc" x="300" y="384" width="360" height="52" rx="4"/><text class="t" x="314" y="406">Intersect the items of all four layouts</text><text class="s" x="314" y="424">2,907 items, 83.5% of picked units</text>
+      </g>
+      <!-- fields -->
+      <g>
+        <rect class="obj" x="730" y="28" width="270" height="52" rx="4"/><text class="tm" x="744" y="50">wave_items</text><text class="s" x="744" y="68">wave → [(item, units)]</text>
+        <rect class="obj" x="730" y="98" width="270" height="52" rx="4"/><text class="tm" x="744" y="120">waves</text><text class="s" x="744" y="138">waveNumber, date, month, split</text>
+        <rect class="obj" x="730" y="238" width="270" height="52" rx="4"/><text class="tm" x="744" y="260">stops_xy · loc_stop · loc_z</text><text class="s" x="744" y="278">466 × 2 array; location → stop</text>
+        <rect class="obj" x="730" y="308" width="270" height="52" rx="4"/><text class="tm" x="744" y="330">layouts[name]</text><text class="s" x="744" y="348">slot table with a stop column</text>
+        <rect class="obj" x="730" y="384" width="270" height="52" rx="4"/><text class="tm" x="744" y="406">common_items · refs</text><text class="s" x="744" y="424">filter set; 190 Jan–Jul references</text>
+      </g>
+      <!-- arrows file -> proc -->
+      <g class="ar" marker-end="url(#a1)">
+        <line x1="240" y1="54" x2="296" y2="54"/>
+        <line x1="240" y1="124" x2="296" y2="124"/>
+        <line x1="240" y1="194" x2="296" y2="194"/>
+        <line x1="240" y1="264" x2="296" y2="264"/>
+        <line x1="240" y1="334" x2="296" y2="334"/>
+        <!-- proc -> fields -->
+        <line x1="660" y1="54" x2="726" y2="54"/>
+        <line x1="660" y1="124" x2="726" y2="124"/>
+        <line x1="660" y1="264" x2="726" y2="264"/>
+        <line x1="660" y1="334" x2="726" y2="334"/>
+        <line x1="660" y1="410" x2="726" y2="410"/>
+        <!-- internal -->
+        <line x1="480" y1="220" x2="480" y2="234"/>
+        <line x1="480" y1="290" x2="480" y2="304"/>
+        <line x1="480" y1="360" x2="480" y2="380"/>
+        <!-- picking wave also feeds the date step: wave numbers -->
+        <path d="M268,54 L268,108 L296,108"/>
+      </g>
+      <text class="lab" x="488" y="231">aisle y's</text>
+      <text class="lab" x="488" y="301">loc → stop</text>
+      <text class="lab" x="488" y="375">items per layout</text>
+      <text class="lab" x="200" y="96" text-anchor="end">wave ids</text>
+      <!-- item index also feeds layouts -->
+      <path class="ar" d="M660,40 L690,40 L690,-14 L280,-14 L280,320 L296,320" marker-end="url(#a1)" stroke-dasharray="3 3"/>
+      <text class="lab" x="440" y="-19">item ids also index layout slots</text>
+      <text class="lab" x="700" y="460" text-anchor="middle">all fields pickled to results/cache/dataset.pkl</text>
+    </svg></div>
+    <figcaption><b>Read left to right.</b> Each raw file passes through one cleaning step in <code>data.py</code> and lands in one field of the <code>Dataset</code> dataclass. The vertical arrows are where steps depend on each other. Racks can only be mapped to stops once the aisles are known, and the layouts can only be compared once every slot has a stop. Every assumption here (depot position, z treated as rack level, the 0.1 m unit guess) is defined in <code>config.py</code>.</figcaption>
+  </figure>
+</section>
+
+<section id="journey">
+  <div class="sec-head"><h3>One real wave, end to end</h3><p>Wave <span class="mono">43175</span> (19 Oct 2023, a test wave) traced through the code on the Random layout. Every routing number in the project is produced this way.</p></div>
+  <figure>
+    <div class="scroll">
+    <svg class="dia" viewBox="0 0 1000 250" role="img" aria-label="Wave 43175: 21 pick lines become 10 items, 9 after filtering, 56 candidate stops, then a route of 2,640 to 2,972 layout units">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <g>
+        <rect class="file" x="0" y="40" width="150" height="110" rx="4"/>
+        <text class="col" x="10" y="30">1 · RAW</text>
+        <text class="t" x="12" y="66">21 pick lines</text>
+        <text class="tm" x="12" y="88" style="font-size:10.5px">8N10W9 · 9.0 · 1</text>
+        <text class="tm" x="12" y="104" style="font-size:10.5px">8N10W9 · 9.0 · 1</text>
+        <text class="tm" x="12" y="120" style="font-size:10.5px">2T1DJM · 13 · 1</text>
+        <text class="s" x="12" y="138">…Picking_Wave.csv</text>
+
+        <rect class="proc" x="200" y="40" width="150" height="110" rx="4"/>
+        <text class="col" x="210" y="30">2 · ITEMS</text>
+        <text class="t" x="212" y="66">10 items</text>
+        <text class="s" x="212" y="86">(8N10W9, 9.0) × 6</text>
+        <text class="s" x="212" y="102">(05W6TK, 9.5) × 7</text>
+        <text class="s" x="212" y="118">… 8 more × 1</text>
+        <text class="s" x="212" y="138">ds.wave_items[w]</text>
+
+        <rect class="proc" x="400" y="40" width="150" height="110" rx="4"/>
+        <text class="col" x="410" y="30">3 · FILTER</text>
+        <text class="t" x="412" y="66">9 items kept</text>
+        <text class="s" x="412" y="86">1 item is missing</text>
+        <text class="s" x="412" y="102">from some layout</text>
+        <text class="s" x="412" y="138">ds.filtered_wave(w)</text>
+
+        <rect class="proc" x="600" y="40" width="160" height="110" rx="4"/>
+        <text class="col" x="610" y="30">4 · CANDIDATES</text>
+        <text class="t" x="612" y="66">56 stops</text>
+        <text class="s" x="612" y="86">each item: 2–11 stops</text>
+        <text class="s" x="612" y="102">hold it (Random)</text>
+        <text class="s" x="612" y="138">make_instance()</text>
+
+        <rect class="rl" x="810" y="40" width="190" height="110" rx="4"/>
+        <text class="col" x="820" y="30">5 · ROUTE</text>
+        <text class="t" x="822" y="66">visit ≥ 1 stop per item</text>
+        <text class="s" x="822" y="86">depot → … → depot</text>
+        <text class="s" x="822" y="104">S-shape 2,640 LU</text>
+        <text class="s" x="822" y="120">nearest-nbr 2,972 LU</text>
+        <text class="s" x="822" y="138">router or soft-Q agent</text>
+      </g>
+      <g class="ar" marker-end="url(#a2)">
+        <line x1="150" y1="95" x2="196" y2="95"/><line x1="350" y1="95" x2="396" y2="95"/>
+        <line x1="550" y1="95" x2="596" y2="95"/><line x1="760" y1="95" x2="806" y2="95"/>
+      </g>
+      <text class="lab" x="173" y="176" text-anchor="middle">sum by</text><text class="lab" x="173" y="190" text-anchor="middle">(ref, size)</text>
+      <text class="lab" x="373" y="176" text-anchor="middle">∩ common</text><text class="lab" x="373" y="190" text-anchor="middle">items</text>
+      <text class="lab" x="575" y="176" text-anchor="middle">layout_item</text><text class="lab" x="575" y="190" text-anchor="middle">_stops()</text>
+      <text class="lab" x="785" y="176" text-anchor="middle">distances</text><text class="lab" x="785" y="190" text-anchor="middle">from D</text>
+      <rect class="band" x="600" y="208" width="400" height="34" rx="4"/>
+      <text class="s" x="612" y="229">Swap the layout and only step 4 changes. Dedicated: 27 stops; Hybrid: 111.</text>
+    </svg></div>
+    <figcaption><b>The key idea:</b> an item can be stored in several places, so a routing problem is <em>"pick one of these stops for each item, then order the visits"</em>. That is a generalised TSP, not a plain TSP. Distances come from <code>sim.Warehouse.D</code>, a 467 × 467 shortest-path matrix (466 stops plus the depot) in closed form on the aisle grid, checked against NetworkX Dijkstra (max error 0).</figcaption>
+  </figure>
+</section>
+
+<section id="consumers">
+  <div class="sec-head"><h3>Stages 2–6: which component eats which part of the <code>Dataset</code></h3><p>The same <code>Dataset</code> feeds four learning components. The blue-outlined boxes are the RL and energy-based models. Grey arrows carry data in: the left rail is the <code>Dataset</code>, the right rail is the distance matrix. Blue arrows carry one model's output into another.</p></div>
+  <figure>
+    <div class="scroll">
+    <svg class="dia" viewBox="0 0 1000 540" role="img" aria-label="Dataset and the Warehouse distance matrix feed the RBM demand model, soft-Q routing agent, PPO slotting agent, PPO batching agent and the evaluation script; model outputs feed each other"><defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-k" d="M0,0 L10,5 L0,10 z"/></marker></defs><text class="col" x="0" y="14">SHARED INPUTS</text><text class="col" x="340" y="14">MODEL · WHAT IT RECEIVES</text><text class="col" x="800" y="14">OUTPUT</text><rect class="obj" x="0" y="30" width="230" height="170" rx="4"/><text class="tm" x="14" y="54">Dataset</text><text class="s" x="14" y="76">wave_items · waves.split</text><text class="s" x="14" y="94">layouts · common_items</text><text class="s" x="14" y="112">stops_xy · refs · item_index</text><text class="s" x="14" y="150">built by s1_data_and_simulator.py</text><rect class="proc" x="0" y="230" width="230" height="80" rx="4"/><text class="tm" x="14" y="254">sim.Warehouse</text><text class="s" x="14" y="274">D: 467 × 467 shortest paths</text><text class="s" x="14" y="292">depot CC-01 = last row</text><rect class="file" x="0" y="420" width="230" height="60" rx="4"/><text class="tm" x="14" y="444">Customer_Order.csv</text><text class="s" x="14" y="464">re-read by load_orders()</text><rect class="rl" x="340" y="30" width="350" height="80" rx="4"/><text class="t" x="354" y="52">RBM demand model · rbm.py · s2</text><text class="s" x="354" y="72">Jan–Jul waves as 0/1 vectors over 190 references</text><text class="s" x="354" y="90">(7,159 × 190); 64 hidden units, PCD-5, 300 epochs</text><rect class="box" x="800" y="30" width="200" height="80" rx="4"/><text class="t" x="814" y="54">Synthetic waves</text><text class="s" x="814" y="74">Gibbs-sampled ref sets</text><text class="s" x="814" y="92" style="fill:var(--s1)">→ slotting reward</text><rect class="rl" x="340" y="130" width="350" height="80" rx="4"/><text class="t" x="354" y="152">Soft-Q routing agent · softq.py · s3</text><text class="s" x="354" y="172">Jan–Jun waves × 4 layouts → instances; Jul selects</text><text class="s" x="354" y="190">state: 13 features per candidate stop; reward −distance</text><rect class="box" x="800" y="130" width="200" height="80" rx="4"/><text class="t" x="814" y="154">Router policy</text><text class="s" x="814" y="174">softq_routing.pt</text><text class="s" x="814" y="192" style="fill:var(--s1)">→ routes carts, test waves</text><rect class="rl" x="340" y="230" width="350" height="80" rx="4"/><text class="t" x="354" y="252">PPO slotting agent · slotting.py · s4 / s9</text><text class="s" x="354" y="272">slots of the top-30 Jan–Jul references in a layout</text><text class="s" x="354" y="290">action: swap two refs; reward: shorter mean route</text><rect class="box" x="800" y="230" width="200" height="80" rx="4"/><text class="t" x="814" y="254">Improved layout</text><text class="s" x="814" y="274">slot_policy*.pt</text><text class="s" x="814" y="292" style="fill:var(--s1)">→ scored on test waves</text><rect class="rl" x="340" y="330" width="350" height="80" rx="4"/><text class="t" x="354" y="352">PPO batching agent · batching.py · s10</text><text class="s" x="354" y="372">one day's orders, split into ≤ 24-unit chunks</text><text class="s" x="354" y="390">action: add an order to the cart, or close it</text><rect class="box" x="800" y="330" width="200" height="80" rx="4"/><text class="t" x="814" y="354">Carts for a day</text><text class="s" x="814" y="374">batch_policy.pt</text><text class="s" x="814" y="392" >vs historical waves</text><rect class="proc" x="340" y="440" width="350" height="80" rx="4"/><text class="t" x="354" y="462">Held-out evaluation · s5_evaluate.py</text><text class="s" x="354" y="482">Aug–Oct waves only (2,548), every layout × router</text><text class="s" x="354" y="500">vs S-shape, largest-gap, NN, exact DP, OR-Tools</text><rect class="box" x="800" y="440" width="200" height="80" rx="4"/><text class="t" x="814" y="464">Report tables</text><text class="s" x="814" y="484">eval_summary.json</text><text class="s" x="814" y="502" >figures, REPORT.md</text><path class="ar" d="M262,55 V465"/><path class="ar" d="M290,185 V495"/><path class="halo" d="M230,115 H262"/><path class="ar" d="M230,115 H262"/><path class="halo" d="M230,270 H290"/><path class="ar" d="M230,270 H290"/><path class="halo" d="M262,55 H336"/><path class="ar" d="M262,55 H336" marker-end="url(#a3)"/><path class="halo" d="M262,155 H336"/><path class="ar" d="M262,155 H336" marker-end="url(#a3)"/><path class="halo" d="M262,255 H336"/><path class="ar" d="M262,255 H336" marker-end="url(#a3)"/><path class="halo" d="M262,355 H336"/><path class="ar" d="M262,355 H336" marker-end="url(#a3)"/><path class="halo" d="M262,465 H336"/><path class="ar" d="M262,465 H336" marker-end="url(#a3)"/><path class="halo" d="M290,185 H336"/><path class="ar" d="M290,185 H336" marker-end="url(#a3)"/><path class="halo" d="M290,285 H336"/><path class="ar" d="M290,285 H336" marker-end="url(#a3)"/><path class="halo" d="M290,385 H336"/><path class="ar" d="M290,385 H336" marker-end="url(#a3)"/><path class="halo" d="M290,495 H336"/><path class="ar" d="M290,495 H336" marker-end="url(#a3)"/><path class="halo" d="M230,450 H316 V370 H336"/><path class="ar" d="M230,450 H316 V370 H336" marker-end="url(#a3)"/><circle cx="262" cy="115" r="2.5" style="fill:var(--ink-2)"/><circle cx="290" cy="270" r="2.5" style="fill:var(--ink-2)"/><text class="lab" x="236" y="108">fields</text><text class="lab" x="236" y="263">D</text><text class="lab" x="236" y="443">orders</text><path class="halo" d="M690,70 H796"/><path class="ar" d="M690,70 H796" marker-end="url(#a3)"/><path class="halo" d="M690,170 H796"/><path class="ar" d="M690,170 H796" marker-end="url(#a3)"/><path class="halo" d="M690,270 H796"/><path class="ar" d="M690,270 H796" marker-end="url(#a3)"/><path class="halo" d="M690,370 H796"/><path class="ar" d="M690,370 H796" marker-end="url(#a3)"/><path class="halo" d="M690,480 H796"/><path class="ar" d="M690,480 H796" marker-end="url(#a3)"/><path class="halo" d="M800,95 H755 V265 H694"/><path class="ar-k" d="M800,95 H755 V265 H694" marker-end="url(#a4)"/><path class="halo" d="M800,195 H735 V500 H694"/><path class="ar-k" d="M800,195 H735 V500 H694" marker-end="url(#a4)"/><path class="halo" d="M735,395 H694"/><path class="ar-k" d="M735,395 H694" marker-end="url(#a4)"/><path class="halo" d="M800,295 H715 V460 H694"/><path class="ar-k" d="M800,295 H715 V460 H694" marker-end="url(#a4)"/></svg></div>
+    <figcaption><b>Data hygiene:</b> no test-month data reaches training or model selection. The RBM and slotting agent see Jan–Jul. The router trains on Jan–Jun and is selected on July. The slotting reward uses RBM-sampled waves, not real future waves. Only <code>s5_evaluate.py</code> and the batching test days touch Aug–Oct.</figcaption>
+  </figure>
+
+  <figure>
+    <h3>Which months each component sees</h3>
+    <div class="scroll"><div class="timeline" id="tl"></div></div>
+    <div class="legend"><span><i style="background:var(--s1)"></i>training</span><span><i style="background:var(--s2)"></i>model selection</span><span><i style="background:var(--s3)"></i>held-out test</span></div>
+  </figure>
+
+  <div class="callouts">
+    <div class="callout"><h3>Why the RBM works at reference level</h3>Each wave becomes a 0/1 vector over 190 references, which the RBM can learn. Over all 7,170 (ref, size) items it would be far too sparse. Sizes and units are added back by copying a real "block" for each sampled reference.</div>
+    <div class="callout"><h3>Why the common-item filter exists</h3>Without it, a layout that doesn't stock an item would get a shorter route by dropping that pick. With it, every layout and router answers the same pick list.</div>
+    <div class="callout"><h3>Why batching re-reads the order file</h3>Routing and slotting take the warehouse's waves as given. Batching builds new waves, so it needs the orders before they were grouped. That is <code>Customer_Order.csv</code>, read per day.</div>
+  </div>
+</section>
+</div>
+
+<footer>Numbers computed from the CSVs in <span class="mono">Order Picking Dataset from a Warehouse of a Footwear Manufacturing Company/</span> with the project's own <span class="mono">build_dataset()</span> (cached <span class="mono">dataset.pkl</span>). LU = layout units of the dataset's coordinate system.</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const D = {"stops":[[86,-29],[102,-29],[118,-29],[136,-29],[152,-29],[168,-29],[186,-29],[202,-29],[218,-29],[236,-29],[252,-29],[268,-29],[286,-29],[302,-29],[318,-29],[336,-29],[352,-29],[368,-29],[86,61],[102,61],[118,61],[136,61],[152,61],[168,61],[186,61],[202,61],[218,61],[236,61],[252,61],[268,61],[286,61],[302,61],[318,61],[336,61],[352,61],[368,61],[86,151],[102,151],[118,151],[136,151],[152,151],[168,151],[186,151],[202,151],[218,151],[236,151],[252,151],[268,151],[286,151],[302,151],[318,151],[336,151],[352,151],[368,151],[86,241],[102,241],[118,241],[136,241],[152,241],[168,241],[186,241],[202,241],[218,241],[236,241],[252,241],[268,241],[286,241],[302,241],[318,241],[336,241],[352,241],[368,241],[86,331],[102,331],[118,331],[136,331],[152,331],[168,331],[186,331],[202,331],[218,331],[236,331],[252,331],[268,331],[286,331],[302,331],[318,331],[336,331],[352,331],[368,331],[86,421],[102,421],[118,421],[136,421],[152,421],[168,421],[186,421],[202,421],[218,421],[236,421],[252,421],[268,421],[286,421],[302,421],[318,421],[336,421],[352,421],[368,421],[86,511],[102,511],[118,511],[136,511],[152,511],[168,511],[186,511],[202,511],[218,511],[236,511],[252,511],[268,511],[286,511],[302,511],[318,511],[336,511],[352,511],[368,511],[86,631],[102,631],[118,631],[136,631],[152,631],[168,631],[186,631],[202,631],[218,631],[236,631],[252,631],[268,631],[286,631],[302,631],[318,631],[336,631],[352,631],[368,631],[403,631],[434,631],[450,631],[466,631],[484,631],[500,631],[516,631],[534,631],[550,631],[566,631],[584,631],[600,631],[616,631],[634,631],[650,631],[666,631],[86,751],[102,751],[118,751],[136,751],[152,751],[168,751],[186,751],[202,751],[218,751],[236,751],[252,751],[268,751],[286,751],[302,751],[318,751],[336,751],[352,751],[368,751],[403,751],[434,751],[450,751],[466,751],[484,751],[500,751],[516,751],[534,751],[550,751],[566,751],[584,751],[600,751],[616,751],[634,751],[650,751],[666,751],[86,841],[102,841],[118,841],[136,841],[152,841],[168,841],[186,841],[202,841],[218,841],[236,841],[252,841],[268,841],[286,841],[302,841],[318,841],[336,841],[352,841],[368,841],[403,841],[434,841],[450,841],[466,841],[484,841],[500,841],[516,841],[534,841],[550,841],[566,841],[584,841],[600,841],[616,841],[634,841],[650,841],[666,841],[86,931],[102,931],[118,931],[136,931],[152,931],[168,931],[186,931],[202,931],[218,931],[236,931],[252,931],[268,931],[286,931],[302,931],[318,931],[336,931],[352,931],[368,931],[403,931],[434,931],[450,931],[466,931],[484,931],[500,931],[516,931],[534,931],[550,931],[566,931],[584,931],[600,931],[616,931],[634,931],[650,931],[666,931],[86,1021],[102,1021],[118,1021],[136,1021],[152,1021],[168,1021],[186,1021],[202,1021],[218,1021],[236,1021],[252,1021],[268,1021],[286,1021],[302,1021],[318,1021],[336,1021],[352,1021],[368,1021],[403,1021],[434,1021],[450,1021],[466,1021],[484,1021],[500,1021],[516,1021],[534,1021],[550,1021],[566,1021],[584,1021],[600,1021],[616,1021],[634,1021],[650,1021],[666,1021],[86,1111],[102,1111],[118,1111],[136,1111],[152,1111],[168,1111],[186,1111],[202,1111],[218,1111],[236,1111],[252,1111],[268,1111],[286,1111],[302,1111],[318,1111],[336,1111],[352,1111],[368,1111],[403,1111],[434,1111],[450,1111],[466,1111],[484,1111],[500,1111],[516,1111],[534,1111],[550,1111],[566,1111],[584,1111],[600,1111],[616,1111],[634,1111],[650,1111],[666,1111],[86,1201],[102,1201],[118,1201],[136,1201],[152,1201],[168,1201],[186,1201],[202,1201],[218,1201],[236,1201],[252,1201],[268,1201],[286,1201],[302,1201],[318,1201],[336,1201],[352,1201],[368,1201],[403,1201],[434,1201],[450,1201],[466,1201],[484,1201],[500,1201],[516,1201],[534,1201],[550,1201],[566,1201],[584,1201],[600,1201],[616,1201],[634,1201],[650,1201],[666,1201],[86,1291],[102,1291],[118,1291],[136,1291],[152,1291],[168,1291],[186,1291],[202,1291],[218,1291],[236,1291],[252,1291],[268,1291],[286,1291],[302,1291],[318,1291],[336,1291],[352,1291],[368,1291],[403,1291],[434,1291],[450,1291],[466,1291],[484,1291],[500,1291],[516,1291],[534,1291],[550,1291],[566,1291],[584,1291],[600,1291],[616,1291],[634,1291],[650,1291],[666,1291],[86,1381],[102,1381],[118,1381],[136,1381],[152,1381],[168,1381],[186,1381],[202,1381],[218,1381],[236,1381],[252,1381],[268,1381],[286,1381],[302,1381],[318,1381],[336,1381],[352,1381],[368,1381],[403,1381],[434,1381],[450,1381],[466,1381],[484,1381],[500,1381],[516,1381],[534,1381],[550,1381],[566,1381],[584,1381],[600,1381],[616,1381],[634,1381],[650,1381],[666,1381],[86,1471],[102,1471],[118,1471],[136,1471],[152,1471],[168,1471],[186,1471],[202,1471],[218,1471],[236,1471],[252,1471],[268,1471],[286,1471],[302,1471],[318,1471],[336,1471],[352,1471],[368,1471],[403,1471],[434,1471],[450,1471],[466,1471],[484,1471],[500,1471],[516,1471],[534,1471],[550,1471],[566,1471],[584,1471],[600,1471],[616,1471],[634,1471],[650,1471],[666,1471]],"heat":{"Historical picks":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,1037,2100,1285,969,1105,639,572,480,459,1216,2007,1324,1108,1217,692,703,634,447,0,404,2904,2789,2100,2668,1663,1842,785,847,286,400,264,113,69,94,321,1249,1105,975,542,593,284,308,317,837,726,1188,656,878,382,458,199,353,0,833,1700,2152,1714,2582,1802,2415,1130,1247,358,546,636,286,483,406,859,1219,971,869,820,698,547,472,387,584,869,842,911,677,666,281,326,286,0,1050,1341,1049,711,1166,1195,1138,756,748,587,379,460,807,712,679,576,1042,1123,961,662,390,689,1223,1255,899,515,462,993,1379,1357,945,419,397,0,818,932,486,564,943,695,716,863,666,650,295,281,282,395,319,551,825,822,554,315,359,483,1040,961,858,573,237,505,953,796,730,413,481,0,466,498,483,473,607,320,459,513,503,449,337,232,437,658,651,150,296,245,502,154,500,162,364,329,438,437,331,310,422,534,425,336,476,0,486,780,851,738,489,396,496,1232,1305,1252,685,543,533,739,769,316,300,441,360,548,295,406,284,457,382,566,410,501,495,687,932,550,741,0,522,771,901,536,233,186,661,943,638,174,145,198,421,579,458,102,212,200,182,465,451,496,479,189,503,499,553,531,524,548,548,406,868,0,876,487,549,412,379,309,232,577,542,195,253,456,177,311,148,0,8,4,16,8,19,13,5,12,12,10,17,24,7,2,10,15,26,0,862,359,679,598,280,403,375,179,591,211,416,367,283,199,344,287,217,145,56,84,122,96,46,76,160,141,106,218,163,174,115,151,109,0,294,198,207,160,284,236,115,90,214,94,77,149,278,110,161],"Random":[253,317,203,140,384,122,157,403,124,422,261,314,125,210,384,232,690,154,453,1095,520,480,613,351,305,817,351,298,717,305,426,831,293,397,719,461,450,675,550,377,682,348,463,518,407,316,1106,600,486,1356,410,604,915,299,250,901,431,402,833,532,525,567,287,314,939,533,767,592,430,289,640,649,382,1196,238,267,1353,277,463,1164,483,262,955,591,273,908,483,278,756,472,265,648,401,340,545,384,350,894,644,370,837,291,358,1692,374,322,810,672,555,666,448,529,962,473,538,844,415,437,704,493,576,1357,308,366,696,454,101,670,194,359,443,95,207,1536,348,210,505,89,272,654,362,71,382,96,100,65,428,28,125,333,1041,164,644,398,278,1000,154,499,487,20,22,483,83,90,378,135,219,251,201,55,544,112,154,753,147,94,274,51,405,139,618,167,624,690,607,756,1271,263,331,826,456,367,630,172,56,958,44,60,411,164,59,700,55,29,404,92,369,434,90,37,767,64,270,66,495,100,531,853,705,107,841,117,171,1112,342,174,407,32,137,1017,124,597,858,75,136,319,338,890,1162,594,284,783,252,128,458,331,377,70,640,56,72,513,344,417,491,262,247,663,56,43,566,11,178,940,896,146,401,760,796,930,215,103,752,1165,760,1078,372,190,485,215,670,136,661,308,167,995,130,928,350,517,71,650,20,74,366,77,34,611,296,26,685,231,530,451,329,441,700,241,52,571,224,84,307,187,543,361,1609,1160,192,871,356,1010,859,536,374,1684,306,2776,1108,950,80,508,160,38,482,48,39,358,75,90,535,51,220,288,99,22,439,95,444,178,328,99,152,328,236,542,846,256,613,1002,311,261,675,15,44,287,394,58,331,86,49,636,76,12,349,174,59,599,104,18,493,325,360,82,895,75,38,638,19,27,395,41,55,420,97,24,270,118,285,530,985,306,1036,1289,266,234,85,2484,2901,32,12,508,120,1187,500,997,512,72,356,92,36,674,37,90,570,229,49,336,35,45,308,39,98,309,17,1,202,14,5,257,24,6,173,7,15,67,121,6,266,36,178,112,150,26,10,463,15,10,82,8,90,144,36,35,99,16],"Class":[18,169,31,19,166,6,28,296,6,31,155,55,18,121,65,29,242,33,62,514,29,186,465,104,138,478,166,118,504,103,132,518,144,174,550,188,159,503,111,112,511,209,286,216,177,1126,889,505,788,1562,994,593,1040,614,780,951,766,713,999,696,541,1211,676,776,988,551,539,808,582,729,1090,489,530,968,788,651,772,461,895,905,506,511,903,784,902,911,585,874,944,736,195,325,176,263,360,232,155,444,169,494,777,717,680,723,712,644,1011,742,127,254,8,126,572,140,52,161,81,210,358,55,138,497,111,148,328,155,135,349,60,101,247,53,80,805,123,56,194,51,119,731,10,16,576,18,89,71,254,84,174,176,56,15,189,9,4,521,4,13,142,17,118,549,168,204,330,134,133,455,142,170,464,211,210,674,207,132,378,148,410,24,424,105,51,522,114,51,522,65,31,458,34,98,409,18,196,822,212,200,450,154,91,500,174,372,922,446,672,827,453,535,1229,850,222,249,529,139,84,389,172,96,538,179,188,692,157,131,383,190,122,642,154,236,619,134,914,546,614,590,792,555,804,719,538,746,821,556,300,497,1328,615,503,1081,910,617,784,797,108,590,140,140,562,156,1213,991,814,654,891,668,735,869,677,626,971,576,769,1058,516,569,774,483,652,1166,872,887,699,880,582,705,701,530,458,863,542,493,1061,401,247,623,106,222,602,143,443,1128,661,740,1143,750,800,970,705,483,797,588,342,662,1124,736,772,904,628,807,1275,601,511,1342,962,481,1113,538,164,455,185,163,532,138,146,416,282,917,1009,749,958,914,944,816,1810,471,320,785,824,400,754,746,557,937,1101,1070,444,1246,507,666,1094,544,159,427,151,81,418,144,220,478,156,147,369,167,161,507,122,292,449,148,269,558,1024,684,446,954,470,615,899,563,112,429,138,54,363,117,19,242,89,86,275,19,56,246,57,11,355,11,102,714,48,104,567,75,346,124,432,178,135,544,149,136,781,184,172,461,112,192,364,141,2,207,102,20,220,2,75,249,30,18,150,29,70,93,6,7,141,23,181,28,226,1,26,322,5,205,61,44,14,130,3,45,62,14],"Dedicated":[4,150,12,4,410,4,14,371,19,2,246,28,27,200,35,7,672,38,25,1038,28,8,496,19,29,696,36,31,883,34,59,922,51,53,803,87,18,453,35,5,819,25,31,241,33,36,678,44,67,1740,55,99,891,90,17,659,37,35,1080,41,46,644,35,56,525,50,86,544,77,77,569,37,14,1368,58,38,772,26,56,1031,41,64,731,103,53,803,61,28,723,42,43,296,24,18,518,48,48,694,107,58,586,50,108,513,97,57,677,38,90,773,169,94,1338,502,290,667,784,299,1211,548,145,1084,926,1099,1191,3212,627,935,557,385,1232,526,260,2293,563,521,1591,1458,429,1769,516,1113,2527,4117,149,975,954,308,582,661,632,608,962,265,102,712,438,578,355,105,275,883,506,132,901,364,216,777,596,212,1032,691,326,1521,497,936,1613,1097,683,1026,2450,1932,1373,1089,344,1038,1749,195,453,1884,737,712,1035,656,130,1817,122,200,698,166,113,1078,153,174,613,295,186,827,438,807,1854,510,404,1915,1072,407,408,1301,873,620,1179,256,855,1109,389,150,734,368,104,709,125,86,1138,193,128,534,160,139,993,110,198,886,231,433,1359,137,743,117,1195,312,391,1127,286,138,514,152,90,1167,58,192,990,140,93,523,80,27,539,82,183,980,148,120,1228,85,175,608,311,91,626,411,1102,203,1338,433,357,968,188,190,440,127,255,590,183,38,639,35,92,717,33,41,1095,155,131,618,113,137,1317,109,66,869,161,287,728,296,1004,306,1203,100,140,931,344,155,998,135,102,892,98,108,903,13,22,718,66,64,844,30,2,577,77,129,673,91,126,402,57,71,1077,129,684,278,555,103,263,490,205,102,1011,103,197,1413,48,94,1165,72,18,331,35,22,466,35,6,913,17,39,534,26,19,769,32,9,745,96,507,35,1681,60,80,977,59,102,542,112,76,649,51,26,420,22,7,426,15,21,731,8,25,343,9,31,781,37,44,782,12,45,718,59,772,69,495,59,36,752,63,28,889,29,33,520,17,16,530,15,4,449,16,3,262,7,3,420,12,5,257,6,5,82,8,28,359,30,303,33,223,4,8,944,22,32,53,6,14,239,6,12,94,2],"Hybrid":[73,100,35,38,183,43,48,168,50,47,110,47,72,99,48,38,222,7,105,451,119,78,309,122,95,311,118,104,344,88,115,390,57,23,254,15,118,238,68,100,389,100,105,187,123,94,319,114,86,586,18,16,396,15,126,310,102,94,486,102,92,303,98,100,289,75,8,198,12,17,178,20,104,568,108,116,386,106,75,547,118,109,287,18,16,306,23,24,268,14,87,194,100,103,233,83,75,350,100,41,169,16,21,165,13,22,221,28,1452,1387,986,1102,1550,871,1048,1425,901,908,1497,710,1133,1469,140,235,390,502,1984,2132,2157,2015,2067,1947,2564,2599,2026,1675,2664,1954,2042,2056,1697,198,470,432,55,355,385,104,108,1006,1198,1027,980,1161,903,1180,1034,1070,1003,1015,1176,1415,1100,1178,1172,1238,1142,1157,1313,1259,1297,1200,972,1366,1288,1144,264,148,220,342,633,254,1028,2498,2137,1715,2300,1931,1872,2086,2518,1721,2297,1925,278,840,231,249,542,292,228,608,280,271,456,228,142,219,22,22,359,21,136,184,310,522,1422,1809,934,1160,1512,1196,1070,1814,1339,1221,1697,1710,257,498,251,269,649,239,267,372,248,224,587,239,274,364,72,31,306,29,228,17,311,22,22,234,148,248,373,298,260,578,254,257,594,264,253,424,268,221,415,226,271,518,263,271,567,279,237,359,241,138,114,22,385,22,351,21,84,410,261,233,320,250,276,438,270,286,483,229,243,559,243,263,644,272,245,390,241,259,650,246,232,465,240,264,302,16,323,25,399,143,262,529,254,260,476,261,260,519,239,264,458,239,179,433,175,181,529,181,198,344,159,201,416,180,170,322,180,181,389,137,259,21,258,241,251,404,244,241,584,254,252,639,242,254,683,261,83,218,93,114,266,95,125,452,82,93,310,95,93,373,98,120,390,57,226,142,610,178,189,496,168,174,402,201,170,367,207,160,290,182,113,226,91,89,365,109,114,184,87,84,340,102,111,393,104,75,293,93,276,44,212,79,105,330,93,103,390,84,91,273,112,85,291,106,54,206,41,43,165,34,58,183,77,47,127,33,59,76,42,42,141,61,117,49,143,55,45,359,45,35,58,35,43,117,50,56,61,49]},"depotDist":{"Random":960.9,"Class":1012.1,"Dedicated":972.9,"Hybrid":989.4,"Historical":1119.4},"wavesMonth":[{"month":1,"train":958,"test":0},{"month":2,"train":1008,"test":0},{"month":3,"train":1111,"test":0},{"month":4,"train":928,"test":0},{"month":5,"train":1346,"test":0},{"month":6,"train":1002,"test":0},{"month":7,"train":806,"test":0},{"month":8,"train":0,"test":980},{"month":9,"train":0,"test":869},{"month":10,"train":0,"test":699}],"unitsPerWave":{"1":70,"2":61,"3":61,"4":57,"5":58,"6":50,"7":62,"8":40,"9":54,"10":54,"11":48,"12":58,"13":58,"14":65,"15":66,"16":88,"17":93,"18":87,"19":146,"20":181,"21":237,"22":362,"23":689,"24":5920,"25":798,"26":91,"27":79,"28":72,"29":1,"30":1},"itemsPerWave":{"1":1126,"2":652,"3":366,"4":342,"5":292,"6":281,"7":309,"8":334,"9":378,"10":377,"11":363,"12":361,"13":424,"14":449,"15":477,"16":482,"17":539,"18":508,"19":488,"20":396,"21":335,"22":216,"23":132,"24":79,"26":1},"itemsPerWaveCommon":{"0":642,"1":756,"2":543,"3":385,"4":371,"5":351,"6":376,"7":376,"8":407,"9":395,"10":420,"11":432,"12":448,"13":501,"14":553,"15":540,"16":561,"17":480,"18":432,"19":310,"20":225,"21":114,"22":60,"23":26,"24":2,"25":1},"ordersPerWave":{"1":3751,"2":913,"3":925,"4":795,"5":663,"6":576,"7":455,"8":414,"9":353,"10":256,"11":193,"12":153,"13":92,"14":72,"15":173},"pareto":[0.084,0.1461,0.1898,0.2326,0.2726,0.3036,0.3313,0.3511,0.3688,0.3863,0.4035,0.4206,0.4371,0.4533,0.4693,0.4852,0.5007,0.5156,0.5303,0.5445,0.558,0.5714,0.5847,0.5967,0.6086,0.6205,0.6323,0.644,0.6556,0.6672,0.6777,0.6882,0.6979,0.7076,0.7165,0.7254,0.734,0.742,0.7499,0.7575,0.7652,0.7723,0.7793,0.7862,0.7931,0.7997,0.8062,0.8127,0.8191,0.8255,0.8312,0.8361,0.8407,0.845,0.8492,0.8532,0.8573,0.8613,0.8653,0.8691,0.8728,0.8764,0.8799,0.8832,0.8864,0.8896,0.8926,0.8955,0.8983,0.9011,0.9038,0.9065,0.9091,0.9116,0.9142,0.9166,0.919,0.9213,0.9236,0.9258,0.9279,0.93,0.932,0.9341,0.9361,0.9379,0.9398,0.9415,0.9433,0.945,0.9468,0.9484,0.95,0.9516,0.9531,0.9546,0.956,0.9574,0.9588,0.9601,0.9614,0.9627,0.964,0.9653,0.9665,0.9676,0.9688,0.9699,0.9709,0.972,0.973,0.974,0.9749,0.9758,0.9768,0.9777,0.9785,0.9794,0.9802,0.981,0.9817,0.9825,0.9832,0.9839,0.9846,0.9853,0.9859,0.9865,0.9872,0.9878,0.9884,0.989,0.9895,0.99,0.9905,0.991,0.9914,0.9918,0.9922,0.9926,0.993,0.9933,0.9937,0.994,0.9943,0.9947,0.995,0.9953,0.9956,0.9959,0.9962,0.9964,0.9967,0.9969,0.9971,0.9973,0.9975,0.9977,0.9979,0.9981,0.9982,0.9983,0.9985,0.9986,0.9987,0.9988,0.9989,0.999,0.9991,0.9992,0.9993,0.9993,0.9994,0.9995,0.9995,0.9996,0.9996,0.9997,0.9997,0.9997,0.9998,0.9998,0.9998,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,0.9999,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"topRefs":[{"ref":"8N10W9","units":18069},{"ref":"PY5UPB","units":13380},{"ref":"WRRW1W","units":9395},{"ref":"I1KDJ0","units":9203},{"ref":"05W6TK","units":8616},{"ref":"SMMRK3","units":6680},{"ref":"8D9SAW","units":5942},{"ref":"2T1DJM","units":4270},{"ref":"JEGRCL","units":3801},{"ref":"AHR20O","units":3763}],"abc":{"A":{"refs":44,"units":87597},"B":{"refs":70,"units":63116},"C":{"refs":94,"units":64479}},"sizesUS":{"1.0":12,"2.0":11,"3.0":20,"3.5":24,"4.0":285,"4.5":76,"5.0":1427,"5.5":315,"6.0":2879,"6.5":1564,"7.0":6244,"7.5":4908,"8.0":14007,"8.5":13493,"9.0":27885,"9.5":21750,"10.0":30191,"10.5":21929,"11.0":25662,"11.5":1236,"12.0":17427,"12.5":383,"13.0":8106,"14.0":1415,"15.0":422,"16.0":141},"hour":{"6":144,"7":12471,"8":417,"9":1227,"10":1660,"11":4841,"12":3321,"13":1300,"14":718,"15":2548,"16":3174,"17":452,"18":22,"19":2,"20":337},"weekday":{"0":7013,"1":8142,"2":5913,"3":7611,"4":3607,"6":348},"coverage":{"Random":88.7,"Class":91.9,"Dedicated":93.3,"Hybrid":93.8,"common":83.5},"support":{"LC-01":[66.0,-29.0],"LC-02":[66.0,61.0],"LC-03":[66.0,151.0],"LC-04":[66.0,241.0],"LC-05":[66.0,331.0],"LC-06":[66.0,421.0],"LC-07":[66.0,511.0],"LC-08":[66.0,631.0],"LC-09":[66.0,751.0],"LC-10":[66.0,841.0],"LC-11":[66.0,931.0],"LC-12":[66.0,1021.0],"LC-13":[66.0,1111.0],"LC-14":[66.0,1201.0],"LC-15":[66.0,1291.0],"LC-16":[66.0,1381.0],"LC-17":[66.0,1471.0],"CC-17":[403.0,1471.0],"CC-16":[403.0,1381.0],"CC-15":[403.0,1291.0],"CC-14":[403.0,1201.0],"CC-13":[403.0,1111.0],"CC-12":[403.0,1021.0],"CC-11":[403.0,931.0],"CC-10":[403.0,841.0],"CC-09":[403.0,751.0],"CC-08":[403.0,631.0],"CC-07":[403.0,511.0],"CC-06":[403.0,421.0],"CC-05":[403.0,331.0],"CC-04":[403.0,241.0],"CC-03":[403.0,151.0],"CC-02":[403.0,61.0],"CC-01":[403.0,-29.0],"RC-17":[686.0,1471.0],"RC-16":[686.0,1381.0],"RC-15":[686.0,1291.0],"RC-14":[686.0,1201.0],"RC-13":[686.0,1111.0],"RC-12":[686.0,1021.0],"RC-11":[686.0,931.0],"RC-10":[686.0,841.0],"RC-09":[686.0,751.0],"RC-08":[686.0,631.0]},"aisles":[-29.0,61.0,151.0,241.0,331.0,421.0,511.0,631.0,751.0,841.0,931.0,1021.0,1111.0,1201.0,1291.0,1381.0,1471.0]};
+const NS = "http://www.w3.org/2000/svg";
+const fmt = n => Math.round(n).toLocaleString("en-US");
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function niceTicks(max, n = 4) {
+  const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw);
+  const t = []; for (let v = 0; v <= max + 1e-9; v += step) t.push(v);
+  if (t[t.length - 1] < max) t.push(t[t.length - 1] + step);
+  return t;
+}
+function topRounded(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h);
+  if (h <= 0) return "";
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+}
+/* vertical bar chart. series: [{key,name,color}], cats: [{label, v:{key:val}, tip}] */
+function bars(svg, { cats, series, mode = "stack", H = 230, yFmt = fmt, every = 1, fillFn, annotate }) {
+  const W = 520, m = { l: 44, r: 6, t: 14, b: 28 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const tot = cats.map(c => mode === "stack" ? series.reduce((s, se) => s + (c.v[se.key] || 0), 0) : Math.max(...series.map(se => c.v[se.key] || 0)));
+  const ticks = niceTicks(Math.max(...tot)); const ymax = ticks[ticks.length - 1];
+  const y = v => m.t + ph - v / ymax * ph;
+  ticks.forEach(t => { el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: "gl" }, svg); el("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end", class: "ax" }, svg, yFmt(t)); });
+  const band = pw / cats.length, gap = Math.max(2, band * 0.18), bw = band - gap;
+  cats.forEach((c, i) => {
+    const x0 = m.l + i * band + gap / 2;
+    if (mode === "stack") {
+      let acc = 0;
+      series.forEach((se, si) => {
+        const v = c.v[se.key] || 0; if (!v) return;
+        const y1 = y(acc + v), h = y(acc) - y1 - (acc > 0 ? 2 : 0);
+        const isTop = series.slice(si + 1).every(s2 => !(c.v[s2.key]));
+        const fill = fillFn ? fillFn(c, se) : se.color;
+        if (isTop) el("path", { d: topRounded(x0, y1, bw, h, 3), style: `fill:${fill}` }, svg);
+        else el("rect", { x: x0, y: y1, width: bw, height: h, style: `fill:${fill}` }, svg);
+        acc += v;
+      });
+    } else {
+      const sw = (bw - (series.length - 1) * 1.5) / series.length;
+      series.forEach((se, si) => {
+        const v = c.v[se.key] || 0; if (!v) return;
+        el("path", { d: topRounded(x0 + si * (sw + 1.5), y(v), sw, y(0) - y(v), 2), style: `fill:${se.color}` }, svg);
+      });
+    }
+    if (i % every === 0) el("text", { x: x0 + bw / 2, y: H - m.b + 16, "text-anchor": "middle", class: "ax" }, svg, c.label);
+    const hit = el("rect", { x: m.l + i * band, y: m.t, width: band, height: ph, class: "hit" }, svg);
+    hit.dataset.tip = c.tip || `<b>${c.label}</b><br>` + series.filter(se => c.v[se.key] != null).map(se => `${se.name}: ${fmt(c.v[se.key])}`).join("<br>");
+  });
+  el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), class: "base" }, svg);
+  if (annotate) annotate({ svg, y, x: i => m.l + i * band + band / 2, m, W, H });
+}
+
+/* ---- months */
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"];
+bars(document.getElementById("cMonth"), {
+  cats: D.wavesMonth.map(r => ({ label: MON[r.month - 1], v: r.month <= 6 ? { tr: r.train } : r.month === 7 ? { va: r.train } : { te: r.test },
+    tip: `<b>${MON[r.month - 1]} 2023</b><br>${fmt(r.train + r.test)} waves · ${r.month <= 6 ? "train" : r.month === 7 ? "train (RBM, slotting) / validation (router)" : "test"}` })),
+  series: [{ key: "tr", name: "train", color: "var(--s1)" }, { key: "va", name: "validation", color: "var(--s2)" }, { key: "te", name: "test", color: "var(--s3)" }]
+});
+/* ---- hour */
+const hrs = []; for (let h = 6; h <= 20; h++) hrs.push(h);
+const hourTot = Object.values(D.hour).reduce((a, b) => a + b, 0);
+bars(document.getElementById("cHour"), {
+  cats: hrs.map(h => ({ label: String(h).padStart(2, "0"), v: { o: D.hour[h] || 0 }, tip: `<b>${String(h).padStart(2, "0")}:00–${String(h).padStart(2, "0")}:59</b><br>${fmt(D.hour[h] || 0)} orders (${((D.hour[h] || 0) / hourTot * 100).toFixed(1)}%)` })),
+  series: [{ key: "o", name: "orders", color: "var(--s1)" }], every: 2,
+  fillFn: c => c.label === "07" ? "var(--s1)" : "var(--s1-soft)"
+});
+/* ---- units per wave */
+const uw = Object.entries(D.unitsPerWave).map(([k, v]) => [+k, v]).filter(([k]) => k <= 28);
+const uwTot = Object.values(D.unitsPerWave).reduce((a, b) => a + b, 0);
+bars(document.getElementById("cUnits"), {
+  cats: uw.map(([k, v]) => ({ label: String(k), v: { w: v }, tip: `<b>${k} units</b><br>${fmt(v)} waves (${(v / uwTot * 100).toFixed(1)}%)` })),
+  series: [{ key: "w", name: "waves", color: "var(--s1)" }], every: 3,
+  fillFn: c => c.label === "24" ? "var(--s1)" : "var(--s1-soft)",
+  annotate: ({ svg, y, x }) => { const i = uw.findIndex(([k]) => k === 24); el("text", { x: x(i) - 10, y: y(5920) + 12, "text-anchor": "end", class: "ann" }, svg, "24 = one full cart"); el("text", { x: x(i) - 10, y: y(5920) + 27, "text-anchor": "end", class: "ann-2" }, svg, "5,920 waves"); }
+});
+/* ---- items per wave */
+const ik = []; for (let k = 0; k <= 25; k++) ik.push(k);
+bars(document.getElementById("cItems"), {
+  cats: ik.map(k => ({ label: String(k), v: { a: D.itemsPerWave[k] || 0, b: D.itemsPerWaveCommon[k] || 0 } })),
+  series: [{ key: "a", name: "as recorded", color: "var(--s1-soft)" }, { key: "b", name: "after filter", color: "var(--s1)" }],
+  mode: "group", every: 5
+});
+/* ---- orders per wave */
+const ow = Object.entries(D.ordersPerWave).map(([k, v]) => [+k, v]);
+bars(document.getElementById("cOrders"), {
+  cats: ow.map(([k, v]) => ({ label: k === 15 ? "15+" : String(k), v: { w: v }, tip: `<b>${k === 15 ? "15 or more" : k} order${k > 1 ? "s" : ""}</b><br>${fmt(v)} waves` })),
+  series: [{ key: "w", name: "waves", color: "var(--s1)" }], every: 2
+});
+/* ---- sizes */
+const sz = Object.entries(D.sizesUS).map(([k, v]) => [+k, v]).filter(([k]) => k >= 4).sort((a, b) => a[0] - b[0]);
+bars(document.getElementById("cSizes"), {
+  cats: sz.map(([k, v]) => ({ label: String(k), v: { u: v }, tip: `<b>US ${k}</b><br>${fmt(v)} units` })),
+  series: [{ key: "u", name: "units", color: "var(--s1)" }], every: 2,
+  yFmt: v => v >= 1000 ? (v / 1000) + "k" : v
+});
+
+/* ---- pareto */
+(function () {
+  const svg = document.getElementById("cPareto"), W = 520, H = 250, m = { l: 44, r: 14, t: 14, b: 34 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const P = D.pareto, n = P.length, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const x = r => m.l + (r - 1) / (n - 1) * pw, y = v => m.t + ph - v * ph;
+  [0, .25, .5, .75, 1].forEach(t => { el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: "gl" }, svg); el("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end", class: "ax" }, svg, (t * 100) + "%"); });
+  [1, 50, 100, 150, 198].forEach(r => el("text", { x: x(r), y: H - m.b + 16, "text-anchor": "middle", class: "ax" }, svg, r));
+  el("text", { x: m.l + pw / 2, y: H - 4, "text-anchor": "middle", class: "ax" }, svg, "references, ranked by units picked");
+  const pts = P.map((v, i) => `${x(i + 1)},${y(v)}`).join(" ");
+  el("polygon", { points: `${x(1)},${y(0)} ${pts} ${x(n)},${y(0)}`, style: "fill:var(--s1);fill-opacity:.12" }, svg);
+  el("polyline", { points: pts, style: "fill:none;stroke:var(--s1);stroke-width:2" }, svg);
+  el("line", { x1: x(30), x2: x(30), y1: y(0), y2: y(P[29]), style: "stroke:var(--ink-2);stroke-dasharray:3 3" }, svg);
+  el("circle", { cx: x(30), cy: y(P[29]), r: 4.5, style: "fill:var(--s1);stroke:var(--surface);stroke-width:2" }, svg);
+  el("text", { x: x(30) + 10, y: y(P[29]) + 20, class: "ann" }, svg, "top 30 → 67% of units");
+  el("line", { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), class: "base" }, svg);
+  const cross = el("line", { y1: m.t, y2: y(0), style: "stroke:var(--ink-2);stroke-width:1;opacity:0" }, svg);
+  const dot = el("circle", { r: 4, style: "fill:var(--s1);stroke:var(--surface);stroke-width:2;opacity:0" }, svg);
+  const hit = el("rect", { x: m.l, y: m.t, width: pw, height: ph, class: "hit" }, svg);
+  hit.addEventListener("pointermove", e => {
+    const b = svg.getBoundingClientRect(), sx = (e.clientX - b.left) / b.width * W;
+    const r = Math.max(1, Math.min(n, Math.round((sx - m.l) / pw * (n - 1) + 1)));
+    cross.setAttribute("x1", x(r)); cross.setAttribute("x2", x(r)); cross.style.opacity = .5;
+    dot.setAttribute("cx", x(r)); dot.setAttribute("cy", y(P[r - 1])); dot.style.opacity = 1;
+    const top = D.topRefs[r - 1];
+    hit.dataset.tip = `<b>Top ${r} reference${r > 1 ? "s" : ""}</b><br>${(P[r - 1] * 100).toFixed(1)}% of picked units` + (top ? `<br>#${r}: <span class="mono">${top.ref}</span>, ${fmt(top.units)} units` : "");
+  });
+  hit.addEventListener("pointerleave", () => { cross.style.opacity = 0; dot.style.opacity = 0; });
+})();
+
+/* ---- ABC */
+(function () {
+  const box = document.getElementById("abc"), A = D.abc, ks = ["A", "B", "C"], col = { A: "var(--s1)", B: "var(--s2)", C: "var(--s3)" };
+  const rTot = ks.reduce((s, k) => s + A[k].refs, 0), uTot = ks.reduce((s, k) => s + A[k].units, 0);
+  [["References", "refs", rTot, "references"], ["Units picked", "units", uTot, "units"]].forEach(([lab, f, tot, noun]) => {
+    const l = document.createElement("div"); l.textContent = lab; box.appendChild(l);
+    const bar = document.createElement("div"); bar.className = "bar";
+    ks.forEach(k => { const s = A[k][f] / tot, d = document.createElement("div"); d.style.flex = s; d.style.background = col[k];
+      d.textContent = `${k} ${Math.round(s * 100)}%`; d.dataset.tip = `<b>Class ${k}</b><br>${fmt(A[k][f])} ${noun} (${(s * 100).toFixed(1)}%)`; bar.appendChild(d); });
+    box.appendChild(bar);
+  });
+})();
+
+/* ---- coverage */
+(function () {
+  const box = document.getElementById("cov"), C = D.coverage;
+  [["Random", "Random"], ["Class", "Class-based"], ["Dedicated", "Dedicated"], ["Hybrid", "Hybrid"], ["common", "Held by all four"]].forEach(([k, lab]) => {
+    const r = document.createElement("div"); r.className = "hbar" + (k === "common" ? " key" : "");
+    r.innerHTML = `<span>${lab}</span><div class="track"><div class="fill" style="width:${C[k]}%"></div></div><span class="v">${C[k]}%</span>`;
+    r.dataset.tip = `<b>${lab}</b><br>${C[k]}% of all picked units are items this ${k === "common" ? "set contains" : "layout stocks"}`;
+    box.appendChild(r);
+  });
+})();
+
+/* ---- timeline */
+(function () {
+  const tl = document.getElementById("tl");
+  const add = (cls, txt) => { const d = document.createElement("div"); d.className = cls; if (txt) d.textContent = txt; tl.appendChild(d); };
+  add("h", ""); MON.forEach(m => add("h", m));
+  const rows = [["RBM demand model", "tttttttxxx"], ["Soft-Q router", "ttttttvxxx"], ["PPO slotting", "tttttttxxx"], ["PPO batching", "tttttttsss"], ["s5 evaluation", "xxxxxxxsss"]];
+  rows.forEach(([n, p]) => { add("r", n); [...p].forEach(ch => add("c " + ({ t: "tr", v: "va", s: "te" }[ch] || ""), "")); });
+})();
+
+/* ---- map */
+(function () {
+  const svg = document.getElementById("mapSvg"), seg = document.getElementById("mapSeg");
+  const sx = 0.56, sy = 0.56, ml = 44, mt = 18;
+  const X = ay => ml + (ay + 29) * sx, Y = x => mt + (x - 66) * sy;
+  const W = X(1471) + 46, H = Y(686) + 40;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.minWidth = "720px";
+  // aisles
+  D.aisles.forEach(a => el("line", { x1: X(a), x2: X(a), y1: Y(66), y2: Y(686), style: "stroke:var(--line);stroke-width:1" }, svg));
+  [[66, "LC"], [403, "CC"], [686, "RC"]].forEach(([x, l]) => {
+    el("line", { x1: X(-29), x2: X(1471), y1: Y(x), y2: Y(x), style: "stroke:var(--ink-2);stroke-width:1.2;stroke-dasharray:2 3" }, svg);
+    el("text", { x: X(1471) + 22, y: Y(x) + 4, class: "ax" }, svg, l);
+  });
+  Object.values(D.support).forEach(([x, y]) => el("circle", { cx: X(y), cy: Y(x), r: 2, style: "fill:var(--ink-2)" }, svg));
+  const bins = [0, 25, 75, 200, 500, 1000, 2000];
+  const bin = v => v <= 0 ? 0 : bins.filter(b => v > b).length;
+  const cells = D.stops.map(([x, ay], i) => {
+    const r = el("rect", { x: X(ay) - 16, y: Y(x) - 4, width: 32, height: 8, rx: 1.5 }, svg);
+    r.dataset.i = i; return r;
+  });
+  // depot
+  const dx = X(-29), dy = Y(403);
+  el("path", { d: `M${dx - 9},${dy} L${dx},${dy - 9} L${dx + 9},${dy} L${dx},${dy + 9} Z`, style: "fill:var(--s2);stroke:var(--surface);stroke-width:2" }, svg);
+  el("text", { x: dx - 12, y: dy + 4, "text-anchor": "end", class: "ann" }, svg, "Depot");
+  [-29, 331, 631, 931, 1201, 1471].forEach(a => el("text", { x: X(a), y: H - 14, "text-anchor": "middle", class: "ax" }, svg, a));
+  el("text", { x: X(721), y: H - 1, "text-anchor": "middle", class: "ax" }, svg, "picking-aisle position (y, LU) →  · rack position along the aisle (x, LU) ↓");
+  // ramp
+  const ramp = document.getElementById("ramp");
+  ramp.innerHTML = `<span>0</span>` + bins.map((b, i) => `<i style="background:var(--q${i + 1})" title="${i === bins.length - 1 ? '> ' + b : (b + 1) + '–' + bins[i + 1]} units"></i>`).join("") + `<span>&gt; 2,000 units</span><span style="margin-left:14px"><i style="background:var(--q0);border:1px solid var(--line)"></i></span><span>no demand</span>`;
+  const keys = Object.keys(D.heat);
+  const title = document.getElementById("map-title"), stat = document.getElementById("mapStat");
+  function show(k) {
+    const h = D.heat[k];
+    cells.forEach((r, i) => {
+      r.style.fill = `var(--q${bin(h[i])})`;
+      const [x, ay] = D.stops[i];
+      r.dataset.tip = `<b>Stop ${i}</b> · aisle y ${ay}, x ${x}<br>${fmt(h[i])} units${k === "Historical picks" ? " picked here" : " routed here under " + k}`;
+    });
+    [...seg.children].forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+    title.textContent = "Units picked per stop: " + (k === "Historical picks" ? "historical picks" : k + " layout");
+    const dk = k === "Historical picks" ? "Historical" : k;
+    stat.innerHTML = `Mean walk from depot to a unit: <b>${fmt(D.depotDist[dk])} LU</b>` + (dk !== "Historical" ? ` (historical ${fmt(D.depotDist.Historical)})` : "");
+  }
+  keys.forEach(k => { const b = document.createElement("button"); b.type = "button"; b.id = "map-" + k.split(" ")[0].toLowerCase(); b.dataset.k = k; b.textContent = k === "Historical picks" ? "Historical" : k; b.onclick = () => show(k); seg.appendChild(b); });
+  show(keys[0]);
+})();
+
+/* ---- tooltip */
+(function () {
+  const tip = document.getElementById("tip");
+  document.addEventListener("pointermove", e => {
+    const t = e.target.closest && e.target.closest("[data-tip]");
+    if (!t) { tip.style.opacity = 0; return; }
+    tip.innerHTML = t.dataset.tip; tip.style.opacity = 1;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = e.clientX + 14, y = e.clientY + 14;
+    if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+    if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  });
+})();
+</script>

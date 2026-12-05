@@ -1,0 +1,98 @@
+% ---------------- CHAPTER 5 ------------------------------------------
+\clearpage
+\chapter{System Implementation}
+
+\section{Modules Used}
+The code is a Python package (\texttt{src/whrl}) and one script per stage
+(\texttt{scripts/s1} to \texttt{s12}); every random seed is fixed and every
+reported number is written to \texttt{results/}. Table~\ref{tab:modules}
+describes the modules.
+
+\begin{table}[!htbp]
+\centering
+\caption{Modules of the implementation}\label{tab:modules}
+\small
+\begin{tabular}{@{}p{1.25in}p{4.4in}@{}}\toprule
+\textbf{Module} & \textbf{Description}\\\midrule
+\texttt{config.py} & Every data assumption as a named constant: depot, units, meaning of $z$, split month, seed\\
+\texttt{data.py} & Loads and joins the files; builds items, waves, layouts, the common item set and the date split\\
+\texttt{sim.py} & Navigation graph, pick stops, closed-form distance matrix (Eq.~\ref{eq:dist}), route length (Eq.~\ref{eq:route})\\
+\texttt{routers.py} & Routing instances; S-shape, largest-gap, nearest-neighbour, exact DP and OR-Tools routers\\
+\texttt{softq.py} & Candidate features, attention Q-network, replay buffer, soft Q-learning, greedy and best-of-$k$ routing\\
+\texttt{rbm.py} & RBM, persistent CD training, Gibbs sampler, wave sampler, validation metrics\\
+\texttt{slotting.py} & Slotting environment, swap move, PPO policy and training, SA, hill climbing, RL-guided SA\\
+\texttt{batching.py} & Day instances, FCFS and seed heuristics, PPO batching policy and training\\
+\texttt{app/app.py} & Streamlit app that runs every trained model on any wave, layout or day\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Baseline Routers}
+\begin{itemize}
+\item \textbf{S-shape and largest-gap} are implemented block-wise for the
+two-block layout after Roodbergen and de Koster \cite{roodbergen2001}. Since
+these rules assume one location per item, the pick location of each item is
+first chosen by a greedy cover that uses as few aisles as possible.
+\item \textbf{Nearest-neighbour} repeatedly walks to the closest stop that
+holds an uncollected item.
+\item \textbf{Exact dynamic programming} is a Held--Karp recursion
+\cite{heldkarp1962} over subsets of item groups with state (covered set,
+last stop). It is tractable up to 16 item groups.
+\item \textbf{OR-Tools} \cite{ortools} solves the routing model with one
+disjunction per item over copies of its stops, using guided local search for
+3 seconds. On a 14-group wave it ended 10.6\,\% above the exact optimum, so
+for large waves the reference is the best route found by any method.
+\end{itemize}
+
+\section{Routing Agent Training}
+The agent trains on January--June waves mapped onto all four layouts
+(23,296 instances); July is held out for model selection. Each iteration
+plays 32 episodes, stores the transitions in a replay buffer and makes four
+updates (Table~\ref{tab:hyper} lists all settings).
+Fig.~\ref{fig:fig_routing_training.png} shows the July validation route
+length: the greedy policy passes S-shape after about 300 iterations and
+settles near 2,700 LU, against 2,806 LU for S-shape and 3,023 LU for
+nearest-neighbour. Training takes about 40 minutes on the CPU.
+
+\figw[0.6]{fig_routing_training.png}{Routing agent training: mean route length of the greedy policy on July validation waves}
+
+\begin{table}[!htbp]
+\centering
+\caption{Training settings of the learned components (Adam, lr $3\times10^{-4}$ unless stated)}\label{tab:hyper}
+\small
+\begin{tabular}{@{}p{1.15in}p{4.55in}@{}}\toprule
+\textbf{Component} & \textbf{Settings}\\\midrule
+RBM & 190 visible, 64 hidden; persistent CD-5; 300 epochs; lr $3\times10^{-3}$; batch 128\\
+Soft-Q router & 13 features; width 64; 2 Transformer layers; replay 60k; batch 128; Huber; $\tau$ 0.01; $\alpha$ 0.05 $\to$ 0.003; 2,000 iter.\\
+Slotting PPO v1 & 8 + 6 features; 1 Transformer layer; clip 0.2; entropy 0.01; 16 steps; 64 RBM waves; 960 episodes\\
+Slotting v2 / v3 & v2: up to 4 swaps per step, +2,000 episodes; v3: +300 episodes, soft-Q reward\\
+Batching PPO & 10 features; 2 Transformer layers; clip 0.2; entropy 0.01; 3,000 episodes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Demand Model Training}\label{sec:rbmtrain}
+The RBM trains on the 7,159 training waves. Afterwards 20,000 reference
+sets are drawn from 500 persistent Gibbs chains; each reference draws a
+historical (size, units) block and the wave is trimmed or filled to a
+sampled cart size. These synthetic waves are the slotting agent's training
+demand and, through a separate set of 96, its selection demand; no real
+test wave is used to train or select a layout.
+
+\section{Slotting Agent Training}
+Each episode starts from a training layout (Hybrid is held out) perturbed by
+up to six random swaps. The deterministic nearest-neighbour router computes
+the reward, so it does not depend on the noisy learned router; the soft-Q
+router is used at evaluation. Fig.~\ref{fig:fig_slotting_training.png} shows the route cut per episode of
+v1, v2 and v3 (Table~\ref{tab:hyper}): it rises from about 1--2\,\% (v1) to
+3--4\,\% (v2, v3); v3 is scored with the soft-Q router, so it is not directly
+comparable.
+
+\figw[0.62]{fig_slotting_training.png}{Slotting agent training: route cut achieved in each episode (light) and its 40-episode moving average}
+
+\section{Batching Agent Training}
+The batching agent trains for 3,000 episodes (17 minutes) on 48-order
+windows of January--July days, with carts routed by nearest-neighbour. At
+test time the greedy policy batches a whole day in about one second. A
+Streamlit app and one notebook per stage run every trained model on any
+test wave, layout or day.

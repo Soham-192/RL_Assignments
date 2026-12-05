@@ -1,0 +1,187 @@
+% ---------------- CHAPTER 4 ------------------------------------------
+\clearpage
+\chapter{System Design}
+
+\section{High-Level Architecture}
+Fig.~\ref{fig:fig_architecture.png} shows the system. Stage~1 prepares the
+data and splits it by date. Stage~2, the simulator, is shared by every other
+component: it turns a wave and a layout into a routing problem and returns
+the route length for any router. Stage~3 is the routing agent, Stage~4 the
+energy-based demand model and Stage~5 the slotting agent, which trains on
+waves sampled from Stage~4. The batching agent is an extension that uses the
+same simulator. All components are finally evaluated on the same held-out
+waves.
+
+\figw[0.9]{fig_architecture.png}{High-level architecture of the system}
+
+\section{Simulator Design}
+\subsection{Navigation graph}
+The warehouse has two blocks: 17 horizontal picking aisles crossed by three
+vertical cross aisles (left LC, centre CC and right RC), drawn in
+Fig.~\ref{fig:fig_navigation_graph.png}. A picker standing in a picking
+aisle reaches the racks on both sides and every rack level, so all storage
+locations at one aisle position share one \emph{pick stop}; the 2,292
+locations reduce to 466 stops. The depot is at CC-01.
+
+\figw[0.44]{fig_navigation_graph.png}{Navigation graph rebuilt from the dataset's points: picking aisles, cross aisles, pick stops and the seven right-aisle points added}
+
+\subsection{Distance and route length}
+Two stops $u = (x_u, y_u)$ and $v$ in the same picking aisle are joined by a
+straight walk. Otherwise the picker leaves through the cheapest cross aisle
+$c \in \{c_L, c_C, c_R\}$:
+\begin{equation}\label{eq:dist}
+d(u, v) = \min_{c} \left( |x_u - c| + |y_u - y_v| + |x_v - c| \right), \qquad y_u \neq y_v .
+\end{equation}
+A layout $\sigma$ maps every item to the stops that hold it. Given a wave
+$w$, a router $h$ returns a stop sequence $l_1, \ldots, l_n$ that holds at
+least one copy of every item of $w$, and the route length from the depot
+(node 0) and back is
+\begin{equation}\label{eq:route}
+L(w, \sigma, h) = d(0, l_1) + \sum_{k=1}^{n-1} d(l_k, l_{k+1}) + d(l_n, 0) .
+\end{equation}
+Because each item can be picked at any of its stops, routing a wave is a
+set-covering (generalised) travelling-salesman problem. Items with identical
+candidate sets are merged into \emph{item groups}, a median of 12 per wave.
+
+\section{MDP Formulations}
+Table~\ref{tab:mdps} gives the Markov decision process of each agent. All
+three are episodic and undiscounted, so the return equals the quantity being
+optimised.
+
+\begin{table}[!htbp]
+\centering
+\caption{MDP formulations of the three RL agents}\label{tab:mdps}
+\small
+\begin{tabular}{@{}p{0.75in}p{1.65in}p{1.65in}p{1.65in}@{}}\toprule
+ & \textbf{Routing (Stage 3)} & \textbf{Slotting (Stage 5)} & \textbf{Batching (extension)}\\\midrule
+Algorithm & Soft Q-learning, Boltzmann policy & PPO (clipped surrogate) & PPO (clipped surrogate)\\
+State & Current stop; items left; candidate stops & Layout of the top-30 references: per-reference and pair features & Open cart; all unassigned orders of the day\\
+Action & Move to a candidate stop (picks every remaining item stored there) & Swap two references, or no-op (435 + 1) & Add a feasible order, or close the cart\\
+Reward & $-d/1000$; last step adds the walk to the depot & \% cut in mean route length on 64 RBM waves & $-$route length of each closed cart\\
+Episode & Until all items are picked; $\gamma = 1$ & 16 swaps & Until all orders are assigned\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Low-Level Design of the Routing Agent}
+\subsection{State and action space}
+At each step the state is the current stop, the set $R_t$ of item groups
+still to collect and the candidate stops that hold any of them. Without
+pruning a wave has 81 candidates on average (241 at most); keeping each
+remaining item's 3 nearest stops leaves about 21. Each candidate is
+described by 13 features: its distance to the current stop and the depot,
+relative position, how many remaining items it covers, how many it alone
+covers, the distance to the nearest other candidate and similar quantities.
+
+\subsection{Network and soft Q-learning}
+Fig.~\ref{fig:fig_softq_net.png} shows the network. The 13 features are
+embedded to 64 dimensions and passed through a two-layer Transformer encoder
+\cite{vaswani2017} (4 heads), so each candidate sees all others; a head
+reads each candidate's embedding together with the mean embedding and
+outputs $Q(s, a)$ for that candidate. The policy is a Boltzmann
+distribution with temperature $\alpha$ \cite{haarnoja2017}:
+\begin{equation}\label{eq:boltz}
+\pi(a \mid s) = \frac{\exp(Q(s, a)/\alpha)}{\sum_{b} \exp(Q(s, b)/\alpha)} .
+\end{equation}
+The soft Bellman target uses the online network for the policy and a slowly
+updated target network $\bar{Q}$ for the values, as in double Q-learning
+\cite{vanhasselt2016}:
+\begin{equation}\label{eq:softtarget}
+y = r + \sum_{a'} \pi(a' \mid s') \bar{Q}(s', a') + \alpha H(\pi(\cdot \mid s')) .
+\end{equation}
+The network minimises the
+Huber loss between $Q(s, a)$ and $y$, the target is updated by
+$\bar{\phi} \leftarrow (1 - \tau)\bar{\phi} + \tau \phi$ with
+$\tau = 0.01$, and $\alpha$ is annealed from 0.05 to 0.003. At test time the
+agent acts greedily or samples 16 routes and keeps the shortest.
+
+\figw[0.98]{fig_softq_net.png}{Low-level design of the soft Q-learning routing agent}
+
+\section{Low-Level Design of the Demand Model}
+Each wave is encoded as a binary vector $v \in \{0, 1\}^{190}$ over the
+references seen in training. The RBM has 64 hidden units $h$ and energy
+\begin{equation}\label{eq:rbm}
+E(v, h) = -a^{\top} v - b^{\top} h - v^{\top} W h , \qquad p(v) \propto \sum_{h} e^{-E(v, h)} .
+\end{equation}
+The hidden units learn groups of references that are ordered together. The
+log-likelihood gradient lowers the energy of real waves and raises that of
+model samples; the model term is estimated with persistent contrastive
+divergence \cite{hinton2002,tieleman2008}. New waves are drawn by block
+Gibbs sampling,
+\begin{equation}\label{eq:gibbs}
+p(h_j = 1 \mid v) = \sigma(b_j + v^{\top} W_{:j}), \qquad p(v_i = 1 \mid h) = \sigma(a_i + W_{i:} h) .
+\end{equation}
+Each sampled reference set is expanded into a full wave (Section~\ref{sec:rbmtrain}), and
+the samples' pairwise co-occurrence feeds the slotting agent's state.
+
+\section{Low-Level Design of the Slotting Agent}
+\subsection{Swap move}\label{sec:swap}
+Only the 30 references with the highest January--July demand are re-slotted;
+they carry 66.7\,\% of picked units. Their slots form a pool; all other
+slots stay fixed. A reference usually occupies several slots, so a swap
+must be defined. For swap$(A, B)$ let $m = \min(|A|, |B|)$ be the smaller
+slot count. The $m$ slots of the smaller reference are exchanged with $m$
+slots of the larger one taken at evenly spaced quantiles of their distance
+from the depot. The smaller reference thus takes over the larger one's
+spatial spread, and capacity, sizes and replication are preserved. A first
+design that stored each reference contiguously made layouts 10--60\,\%
+worse, because it removed the replication that lets pickers find a nearby
+copy, and was discarded.
+
+\subsection{Policy, reward and training objective}
+The slotting objective of a layout is its mean route length on a fixed set
+of $M = 64$ waves sampled from the RBM, routed by the fast nearest-neighbour
+router (kept the same within an episode, so rewards are comparable):
+\begin{equation}\label{eq:slotcost}
+C(\sigma) = \frac{1}{M} \sum_{m=1}^{M} L(w_m, \sigma, h_{\mathrm{NN}}), \qquad r_t = 100 \cdot \frac{C(\sigma_{t-1}) - C(\sigma_t)}{C(\sigma_0)} .
+\end{equation}
+The return is the total percentage saving of the final layout. Fig.~\ref{fig:fig_slot_net.png}
+shows the policy: per-reference features (demand, mean and 10th-percentile
+depot distance, centroid, slot count, distance to RBM co-ordering partners)
+pass through an embedding and a Transformer layer; a pair head scores all
+435 swaps from the two references' embeddings and six pair features, and a
+separate head scores the no-op. PPO \cite{schulman2017} maximises
+\begin{equation}\label{eq:ppo}
+J(\psi) = \mathbb{E}_t \left[ \min\left( \rho_t \hat{A}_t, \ \mathrm{clip}(\rho_t, 1 - \epsilon, 1 + \epsilon) \hat{A}_t \right) \right], \qquad \rho_t = \frac{\pi_{\psi}(a_t \mid s_t)}{\pi_{\psi_{\mathrm{old}}}(a_t \mid s_t)} ,
+\end{equation}
+with $\epsilon = 0.2$, an entropy bonus of 0.01 and advantages from a value
+head. In the multi-swap versions (v2, v3) one action is an ordered set of up
+to four distinct swaps; its log-probability is the Plackett--Luce product of
+softmax probabilities with earlier picks removed, which reduces to the
+single-swap policy when one swap is chosen.
+
+\figw[0.98]{fig_slot_net.png}{Low-level design of the PPO slotting agent}
+
+\subsection{Search baseline}
+Simulated annealing \cite{kirkpatrick1983} uses the same swap move and the
+same cost. A swap that raises the cost by $\Delta$ (in \%) is accepted with
+probability $\min(1, e^{-\Delta/T})$, with $T$ lowered geometrically from 1
+to 0.01 over a budget of 10, 100 or 1,000 layout evaluations. In
+\emph{RL-guided SA} half of the proposals are sampled from the PPO policy.
+
+\section{Low-Level Design of the Batching Agent}
+Waves never mix days and 75\,\% hold exactly 24 units, so each day is
+batched separately with a capacity of 24 units; orders above 24 units are
+pre-split into 24-unit chunks, as the warehouse does. The agent fills one
+cart at a time (Fig.~\ref{fig:fig_batch_net.png}): it sees the open cart and
+every unassigned order, each described by 10 features (units, remaining
+slack, mean and maximum distance of its items to the cart's stops, its own
+route length, depot distance and item count), and either adds a feasible
+order or closes the cart. The reward is the negative route length of each
+closed cart.
+
+\figw[0.98]{fig_batch_net.png}{Low-level design of the PPO batching agent}
+
+\section{Evaluation Design}\label{sec:evaldesign}
+The mean route length of layout $\sigma$ under router $h$ is
+$\bar{L}(\sigma, h) = \frac{1}{|W_{\mathrm{test}}|}\sum_{w} L(w, \sigma, h)$.
+The reference is random storage with S-shape routing, an unoptimised warehouse:
+\begin{equation}\label{eq:saving}
+\mathrm{Saving}(\sigma, h) = 100 \cdot \frac{\bar{L}(\sigma_{\mathrm{rand}}, \mathrm{S}) - \bar{L}(\sigma, h)}{\bar{L}(\sigma_{\mathrm{rand}}, \mathrm{S})} \ [\%] .
+\end{equation}
+A router is compared with the exact optimum $h^{*}$ on the same layout by
+$\mathrm{Gap}(\sigma, h) = 100 \cdot (\bar{L}(\sigma, h) - \bar{L}(\sigma, h^{*})) / \bar{L}(\sigma, h^{*})$.
+The saving of a layout over its own S-shape route is split into a routing
+part $\bar{L}(\sigma_0, \mathrm{S}) - \bar{L}(\sigma_0, h_{\mathrm{RL}})$, a
+slotting part $\bar{L}(\sigma_0, \mathrm{S}) - \bar{L}(\sigma^{*}, \mathrm{S})$
+and the combined effect $\bar{L}(\sigma_0, \mathrm{S}) - \bar{L}(\sigma^{*}, h_{\mathrm{RL}})$.

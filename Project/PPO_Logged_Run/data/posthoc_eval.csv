@@ -1,0 +1,37 @@
+wave_set,router,layout,role,layout_source,mean_route_LU
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Random,training layout,unchanged layout,3534.723404255319
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Random,training layout,best checkpoint (ep 400),3400.0425531914893
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Random,training layout,final checkpoint (ep 960),3466.404255319149
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Class,training layout,unchanged layout,2640.8695652173915
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Class,training layout,best checkpoint (ep 400),2636.391304347826
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Class,training layout,final checkpoint (ep 960),2636.391304347826
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Dedicated,training layout,unchanged layout,3849.021739130435
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Dedicated,training layout,best checkpoint (ep 400),3769.2608695652175
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Dedicated,training layout,final checkpoint (ep 960),3819.8260869565215
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Hybrid,held-out,unchanged layout,2866.521739130435
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Hybrid,held-out,best checkpoint (ep 400),2877.0652173913045
+"synthetic validation (RBM, 96 waves)",nearest_neighbour,Hybrid,held-out,final checkpoint (ep 960),2892.391304347826
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Random,training layout,unchanged layout,3153.3617021276596
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Random,training layout,best checkpoint (ep 400),3047.531914893617
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Random,training layout,final checkpoint (ep 960),3103.0425531914893
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Class,training layout,unchanged layout,2527.1304347826085
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Class,training layout,best checkpoint (ep 400),2495.195652173913
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Class,training layout,final checkpoint (ep 960),2495.195652173913
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Dedicated,training layout,unchanged layout,3503.2608695652175
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Dedicated,training layout,best checkpoint (ep 400),3389.3695652173915
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Dedicated,training layout,final checkpoint (ep 960),3456.717391304348
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Hybrid,held-out,unchanged layout,2496.3478260869565
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Hybrid,held-out,best checkpoint (ep 400),2485.5652173913045
+"synthetic validation (RBM, 96 waves)","soft_q (trained, read-only)",Hybrid,held-out,final checkpoint (ep 960),2518.1304347826085
+real Aug-Oct test (2438 waves),nearest_neighbour,Random,training layout,unchanged layout,3525.2854799015586
+real Aug-Oct test (2438 waves),nearest_neighbour,Random,training layout,best checkpoint (ep 400),3401.504511894996
+real Aug-Oct test (2438 waves),nearest_neighbour,Random,training layout,final checkpoint (ep 960),3389.0434782608695
+real Aug-Oct test (2438 waves),nearest_neighbour,Class,training layout,unchanged layout,2553.9245283018868
+real Aug-Oct test (2438 waves),nearest_neighbour,Class,training layout,best checkpoint (ep 400),2546.4881050041017
+real Aug-Oct test (2438 waves),nearest_neighbour,Class,training layout,final checkpoint (ep 960),2546.4881050041017
+real Aug-Oct test (2438 waves),nearest_neighbour,Dedicated,training layout,unchanged layout,3607.543888433142
+real Aug-Oct test (2438 waves),nearest_neighbour,Dedicated,training layout,best checkpoint (ep 400),3501.8547990155867
+real Aug-Oct test (2438 waves),nearest_neighbour,Dedicated,training layout,final checkpoint (ep 960),3595.366694011485
+real Aug-Oct test (2438 waves),nearest_neighbour,Hybrid,held-out,unchanged layout,2810.082034454471
+real Aug-Oct test (2438 waves),nearest_neighbour,Hybrid,held-out,best checkpoint (ep 400),2811.3207547169814
+real Aug-Oct test (2438 waves),nearest_neighbour,Hybrid,held-out,final checkpoint (ep 960),2828.1624282198522

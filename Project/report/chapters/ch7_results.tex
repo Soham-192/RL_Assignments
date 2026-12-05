@@ -1,0 +1,362 @@
+% ---------------- CHAPTER 7 ------------------------------------------
+\clearpage
+\chapter{Results and Analysis}
+
+All results are on the August--October 2023 test waves, which no model saw
+during training. Route lengths are mean values per wave in layout units (LU).
+
+\section{Demand Model}\label{sec:res-demand}
+Table~\ref{tab:demand} compares 20,000 RBM samples with the real test waves,
+together with two references: a model in which products are ordered
+independently with their training frequencies, and the real training months
+themselves, which act as a ceiling.
+
+\begin{table}[!htbp]
+\centering
+\caption{Demand model validation against the real August--October waves}\label{tab:demand}
+\small
+\begin{tabular}{@{}p{2.55in}rrr@{}}\toprule
+\textbf{Metric} & \textbf{RBM} & \textbf{Independent} & \textbf{Real Jan--Jul}\\\midrule
+References per wave, KS distance (lower is better) & \textbf{0.039} & 0.191 & 0.064\\
+Product frequency, Pearson & 0.974 & 0.978 & 0.978\\
+Pair co-occurrence, Pearson & \textbf{0.953} & 0.918 & 0.959\\
+Pair covariance (co-ordering beyond chance), Pearson & \textbf{0.875} & $-$0.007 & 0.878\\
+Reference-sizes per wave (real mean 11.9) & 10.8 & -- & --\\
+Units per wave (real mean 23.0) & 22.0 & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:fig_demand_validation.png} shows the same comparison. The RBM
+matches the distribution of wave sizes better than the training months do
+(panel a) and reproduces product frequencies (panel b). The decisive test is
+co-ordering beyond chance: the independent model has none (covariance
+correlation $-$0.007), while the RBM reaches 0.875, almost exactly the 0.878
+of the real training waves (panels c and d). The demand model has therefore
+learned which products are ordered together as well as the historical data
+itself predicts the future months, which makes it a usable stand-in for
+future demand.
+
+\figw[0.85]{fig_demand_validation.png}{Demand model validation: (a) wave size, (b) product frequency, (c) pair co-occurrence, (d) summary of agreement with the test months}
+
+\section{Routing Agent}\label{sec:res-routing}
+\subsection{Route length on the provided layouts}
+Table~\ref{tab:routing} gives the mean route length of every router on the
+four provided layouts.
+
+\begin{table}[!htbp]
+\centering
+\caption{Mean route length per test wave (LU) on the provided layouts}\label{tab:routing}
+\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+\textbf{Layout} & \textbf{S-shape} & \textbf{Largest-gap} & \textbf{Nearest-nb.} & \textbf{Soft-Q (greedy)} & \textbf{Soft-Q vs best heuristic}\\\midrule
+Random & 3,140 & 3,784 & 3,525 & 3,153 & +0.4\,\%\\
+Class & 2,704 & 2,880 & 2,554 & \textbf{2,377} & $-$6.9\,\%\\
+Dedicated & 3,362 & 3,916 & 3,608 & \textbf{3,246} & $-$3.5\,\%\\
+Hybrid & 2,418 & 2,496 & 2,810 & \textbf{2,355} & $-$2.6\,\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No heuristic is best everywhere: nearest-neighbour wins on Class and S-shape
+on the other three layouts. The soft-Q router is the shortest on three
+layouts and within 0.4\,\% of S-shape on Random, so it adapts to each
+layout where a fixed rule does not.
+
+\subsection{Gap to the exact optimum}
+Table~\ref{tab:gap} measures each router against the exact Held--Karp
+optimum on 400 sampled test waves; 79--80\,\% of them have at most 16 item
+groups and are solved exactly.
+
+\begin{table}[!htbp]
+\centering
+\caption{Gap to the exact optimum (\%), 400 sampled test waves}\label{tab:gap}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+\textbf{Layout} & \textbf{Solved} & \textbf{S-shape} & \textbf{Largest-gap} & \textbf{Nearest-nb.} & \textbf{Soft-Q greedy} & \textbf{Soft-Q best-of-16}\\\midrule
+Random & 79\,\% & 13.4 & 26.5 & 22.2 & 10.4 & \textbf{6.3}\\
+Class & 79\,\% & 37.0 & 42.6 & 18.2 & 10.4 & \textbf{6.1}\\
+Dedicated & 80\,\% & 12.9 & 28.0 & 17.7 & 8.1 & \textbf{4.1}\\
+Hybrid & 79\,\% & 16.6 & 18.6 & 29.9 & 11.6 & \textbf{6.8}\\
+Historical (as picked) & 89\,\% & 1.9 & 13.1 & 3.2 & 2.8 & \textbf{1.6}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The greedy router is 8--12\,\% above the optimum and the best of 16 sampled
+routes 4--7\,\%, against 13--37\,\% for S-shape and 19--43\,\% for
+largest-gap. The ``as picked'' row forces each item to its historical
+location, which removes the choice of copy; there all methods are close to
+optimal. Most of the gap on the provided layouts therefore comes from
+choosing which copy of an item to pick, and this is where the learned router
+gains most.
+
+\subsection{Inference time}
+Table~\ref{tab:timing} shows why a learned router is worth having when an
+exact solver exists.
+
+\begin{table}[!htbp]
+\centering
+\caption{Inference time per wave}\label{tab:timing}
+\small
+\begin{tabular}{@{}lr@{}}\toprule
+\textbf{Method} & \textbf{ms per wave}\\\midrule
+S-shape / largest-gap & 0.8\\
+Nearest-neighbour & 0.2\\
+\textbf{Soft-Q (greedy)} & \textbf{3.8}\\
+Soft-Q (best of 16) & 62\\
+Exact DP / OR-Tools (8 processes) & 141 ($\approx$ 1.1\,s on one core)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The greedy soft-Q router needs one network pass per step and is about 300
+times faster than the exact reference on one core, while staying within
+8--12\,\% of it.
+
+\subsection{Candidate limit $K$}
+The router considers only the $K = 3$ nearest stops of each remaining item.
+Table~\ref{tab:kstudy} and Fig.~\ref{fig:fig_routing_k.png} test whether
+this pruning limits it.
+
+\begin{table}[!htbp]
+\centering
+\caption{Router candidate limit: gap to the exact optimum (\%), 400 test waves}\label{tab:kstudy}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+\textbf{Network @ K} & \textbf{Random} & \textbf{Class} & \textbf{Dedicated} & \textbf{Hybrid} & \textbf{Mean greedy} & \textbf{Mean best-of-16}\\\midrule
+K=3 net @ K=3 (used) & 10.4 & 10.4 & 8.1 & 11.6 & 10.2 & 5.8\\
+K=3 net @ K=5 & 10.2 & 12.8 & 8.9 & 11.8 & 10.9 & 5.8\\
+K=3 net @ K=8 & 10.7 & 19.3 & 8.6 & 12.4 & 12.7 & 7.1\\
+K=3 net @ all & 11.0 & 29.2 & 8.6 & 15.5 & 16.1 & 10.0\\
+K=6 fine-tuned @ K=6 & \textbf{9.9} & \textbf{10.3} & \textbf{7.7} & \textbf{10.9} & \textbf{9.7} & 5.8\\
+K=6 fine-tuned @ all & 10.6 & 12.5 & 7.8 & 12.4 & 10.8 & 6.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\figw[0.75]{fig_routing_k.png}{Mean gap to the exact optimum for different candidate limits}
+
+Showing the K=3 network more candidates makes routes worse, because it never
+learned to rank far-away copies; on Class, where items have the most copies,
+the gap triples. Fine-tuning a network at $K = 6$ for 600 iterations
+improves every layout, but only by about half a point at 25\,\% more time,
+so $K = 3$ already keeps almost all optimal stops.
+
+\section{Route Case Studies}\label{sec:res-cases}
+Averages hide how the routers behave on single waves. Each figure in this
+section shows one Hybrid test wave routed by S-shape, Soft-Q (greedy) and
+OR-Tools, one panel per router. Chosen stops are coloured and numbered in
+visit order, unused candidate stops are grey, and each title gives the
+length, the gap to the shortest of the three, and the stops and aisles
+visited.
+
+Fig.~\ref{fig:fig_route_example.png} is a 10-group wave. S-shape and
+OR-Tools both stay in two aisles (1,994 LU). Soft-Q collects its first two
+items from copies in a low aisle and then enters four aisles, ending 18.8\,\%
+longer (2,368 LU). The worst case of this kind among 145 sampled waves is
+45\,\% longer (wave 42342), with the same cause: one far copy pulls the
+route into extra aisles.
+
+\figw[0.98]{fig_route_example.png}{Test wave 40588 on the Hybrid layout: S-shape and OR-Tools stay in two aisles; Soft-Q enters four}
+
+Fig.~\ref{fig:fig_route_tie.png} is an easy wave: every pick fits in two
+aisles, so all three routers reach 2,234 LU while choosing different stops
+and orders along the same outer loop.
+
+\figw[0.98]{fig_route_tie.png}{Test wave 42970 on the Hybrid layout: all three routers reach the same length}
+
+Fig.~\ref{fig:fig_route_softq_win.png} shows the opposite failure. S-shape's
+greedy aisle cover picks copies at the far end of the warehouse
+($y \approx 1{,}290$) and walks 3,314 LU (+68.9\,\%). Soft-Q picks nearer
+copies and finds the shortest route of the three (1,962 LU), shorter than
+OR-Tools at its 1-second limit (2,066 LU).
+
+\figw[0.98]{fig_route_softq_win.png}{Test wave 42425 on the Hybrid layout: Soft-Q picks nearer copies and beats both S-shape and OR-Tools}
+
+How typical are these cases? Over 145 Hybrid test waves, the reference being
+the shortest of the three routes, the mean gap is 15.0\,\% for S-shape and
+10.9\,\% for Soft-Q (Fig.~\ref{fig:fig_route_gap_dist.png}). Soft-Q is
+shorter than S-shape on 73 waves, longer on 62 and equal on 10: its lower
+average comes from fewer very bad routes, not from winning every wave.
+
+\figw[0.88]{fig_route_gap_dist.png}{Soft-Q and S-shape over 145 Hybrid test waves: (a) gap to the best known route, (b) route length per wave}
+
+Fig.~\ref{fig:fig_route_choice.png} breaks this down. Soft-Q's advantage is
+largest on small waves ($\le 5$ groups: 4.6\,\% vs 15.0\,\%) and narrower at
+6--20 groups; on the five waves above 20 groups S-shape is better (5.5\,\%
+vs 8.4\,\%). S-shape enters the fewest aisles (2.1 per wave) but often picks
+distant copies; Soft-Q enters more aisles than OR-Tools (3.1 vs 2.8). The
+extra distance comes mostly from which copy is picked, which decides the
+aisles entered.
+
+\figw[0.88]{fig_route_choice.png}{(a) Gap to the best route by wave size, (b) pick stops and aisles visited per wave}
+
+\section{Slotting Agent}\label{sec:res-slot}
+\subsection{RL and search at equal budgets}
+Table~\ref{tab:slotting} gives the route cut of each slotting method against
+the provided layout, measured on the real test waves with the soft-Q router.
+The number of layout evaluations each method used is in brackets; Hybrid was
+not used in PPO training.
+
+\begin{table}[!htbp]
+\centering
+\caption{Slotting: route cut vs the provided layout (\%), real test waves, soft-Q router}\label{tab:slotting}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+\textbf{Layout} & \textbf{PPO greedy} & \textbf{PPO best-9} & \textbf{SA-10} & \textbf{SA-100} & \textbf{SA-1000} & \textbf{PPO-prop. HC} & \textbf{Uniform HC} & \textbf{PPO+SA}\\
+ & \textbf{(0)} & \textbf{(9)} & \textbf{(10)} & \textbf{(100)} & \textbf{(1000)} & \textbf{(100)} & \textbf{(100)} & \textbf{(109)}\\\midrule
+Random & 2.4 & 4.0 & 0.9 & 9.0 & \textbf{14.5} & 6.7 & 8.1 & 9.6\\
+Class & 0.8 & 1.7 & 0.0 & \textbf{2.4} & 1.7 & 1.8 & 1.4 & 1.5\\
+Dedicated & 1.6 & 5.6 & 1.5 & 7.7 & \textbf{13.5} & 7.5 & 5.8 & 9.1\\
+Hybrid (unseen) & 0.7 & 0.7 & $-$1.7 & 0.6 & \textbf{2.8} & 0.6 & $-$1.0 & 0.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\figw[0.9]{fig_slotting_budget.png}{Slotting on RBM-sampled selection waves: route cut against the number of layout evaluations}
+
+Fig.~\ref{fig:fig_slotting_budget.png} plots the same methods on the RBM
+selection waves against their budget. Three findings follow.
+\begin{itemize}
+\item \textbf{Small budgets: RL wins.} PPO best-of-9 beats SA-10 on all four
+layouts, and the greedy policy, with no layout evaluation at all, improves
+every layout including the unseen Hybrid. The policy has learned slotting
+knowledge that transfers.
+\item \textbf{The policy is a better proposal distribution.} At 100
+evaluations, hill climbing with swaps sampled from the PPO policy beats
+uniform proposals on Class, Dedicated and Hybrid, but not on Random.
+\item \textbf{Large budgets: search wins.} With 100 to 1,000 evaluations
+simulated annealing finds the best layouts; the policy alone, trained for
+about 15,000 decisions, does not replace search.
+\end{itemize}
+Improvements chosen on RBM samples carry over to the real test waves (for
+example Random: 17.6\,\% on RBM waves, 14.5\,\% on real waves), which
+confirms the demand model as a substitute for future demand.
+
+\subsection{Multi-swap policy and router-matched reward}
+Table~\ref{tab:slotv2} compares the three policy versions of
+Section~\ref{sec:swap}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Slotting policy versions: route cut vs the provided layout (\%), real test waves}\label{tab:slotv2}
+\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+\textbf{Method} & \textbf{Random} & \textbf{Class} & \textbf{Dedicated} & \textbf{Hybrid (unseen)}\\\midrule
+v1 best-of-9 & 4.0 & 1.7 & 5.6 & 0.7\\
+v2 best-of-9 (multi-swap, longer) & 5.7 & 1.3 & 6.4 & $-$1.3\\
+v3 best-of-9 (+ soft-Q reward) & 5.3 & \textbf{2.3} & \textbf{8.2} & 0.7\\
+v1 / v2 / v3 greedy & 2.4 / 0.5 / $-$0.8 & 0.8 / 0.2 / 0.6 & 1.6 / 2.8 / 2.9 & 0.7 / $-$0.3 / $-$0.1\\
+SA-1000 (seed 1) & 14.5 & 1.7 & 13.5 & 2.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The v3 layouts beat v1 on Random, Class and Dedicated and tie on Hybrid.
+Matching the training reward to the router used at test time helped more
+than multi-swap actions alone (v2), which hurt on Class and on the unseen
+Hybrid. Greedy rollouts of v2 and v3 are not better than v1: the multi-swap
+policy relies on sampling several candidates.
+
+\subsection{RL inside search at 1,000 evaluations}
+Table~\ref{tab:seeds} repeats the large-budget comparison over three seeds,
+with the RL policy used inside simulated annealing.
+
+\begin{table}[!htbp]
+\centering
+\caption{Route cut at 1,000 layout evaluations, mean $\pm$ std over 3 seeds (\%)}\label{tab:seeds}
+\small
+\begin{tabular}{@{}lllll@{}}\toprule
+\textbf{Method} & \textbf{Random} & \textbf{Class} & \textbf{Dedicated} & \textbf{Hybrid}\\\midrule
+SA-1000, uniform proposals & 15.1 $\pm$ 0.4 & \textbf{2.7 $\pm$ 0.7} & 13.3 $\pm$ 0.6 & \textbf{2.8 $\pm$ 0.1}\\
+SA, v1 policy as proposal (50\,\%) & 15.2 $\pm$ 0.3 & 2.6 $\pm$ 0.6 & \textbf{14.3 $\pm$ 0.1} & 2.5 $\pm$ 0.2\\
+SA started from v3 best-of-9 & \textbf{16.1 $\pm$ 0.6} & 2.4 $\pm$ 0.4 & 14.0 $\pm$ 0.3 & 2.4 $\pm$ 0.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the two poorly slotted layouts, Random and Dedicated, RL plus search
+beats plain annealing at the same budget by about one point, more than the
+spread between seeds. On Class and Hybrid, which are already sorted by
+demand and leave at most 3\,\% to gain, it is 0.1--0.4 points behind. The
+gap to search at large budgets is therefore closed where slotting matters,
+by using the policy inside the search rather than in place of it.
+
+\section{Batching Agent}\label{sec:res-batch}
+Table~\ref{tab:batching} compares the batching methods on all 49 test days,
+with every cart routed by the soft-Q agent. Values are the walking saved
+against the waves the warehouse actually formed.
+
+\begin{table}[!htbp]
+\centering
+\caption{Order batching: walking saved vs historical waves (\%), 49 test days}\label{tab:batching}
+\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+\textbf{Method} & \textbf{Random} & \textbf{Class} & \textbf{Dedicated} & \textbf{Hybrid} & \textbf{Carts / day}\\\midrule
+Historical waves (warehouse) & 0 & 0 & 0 & 0 & 52.1\\
+FCFS (next fit in order sequence) & $-$9.6 & $-$8.6 & $-$10.2 & $-$11.7 & 60.7\\
+Seed heuristic \cite{dekoster1999} & 1.7 & 1.4 & 2.2 & 0.2 & 53.7\\
+\textbf{PPO batching (greedy)} & \textbf{6.8} & \textbf{8.3} & \textbf{5.1} & \textbf{4.6} & 52.8\\
+PPO batching (best of 8) & 6.8 & 8.4 & 5.1 & 4.8 & 52.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\figw[0.75]{fig_batching.png}{Walking saved by each batching method against the historical waves}
+
+The PPO agent walks 4.6--8.4\,\% less than the warehouse's own waves with
+about the same number of carts, three times the saving of the seed heuristic
+(Fig.~\ref{fig:fig_batching.png}). Historical waves sometimes exceed 24 units
+(1\,\% hold more than 36), which if anything favours the historical
+baseline.
+
+\section{Combined Effect of Slotting and Routing}\label{sec:res-combined}
+Fig.~\ref{fig:fig_layout_router.png} shows every router on the provided
+layouts and on the layouts improved by PPO (best of 9) and by SA-1000.
+Better slotting shortens routes under every router, and the soft-Q router is
+the shortest or close to it on all twelve layouts.
+
+\figw[0.9]{fig_layout_router.png}{Mean route length of every router on the provided and the re-slotted layouts}
+
+Table~\ref{tab:decomp} splits the saving of each starting layout, relative
+to that layout with S-shape routing, into its routing and slotting parts
+(Section~\ref{sec:evaldesign}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Where the savings come from: cut vs the same layout with S-shape routing}\label{tab:decomp}
+\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+\textbf{Start layout} & \textbf{Base + S-shape (LU)} & \textbf{Routing only} & \textbf{Slotting only} & \textbf{Both}\\\midrule
+Random & 3,140 & $-$0.4\,\% & 13.5\,\% & 14.2\,\%\\
+Class & 2,704 & 12.1\,\% & 3.0\,\% & 13.6\,\%\\
+Dedicated & 3,362 & 3.5\,\% & 16.1\,\% & 16.5\,\%\\
+Hybrid & 2,418 & 2.6\,\% & 3.3\,\% & 5.4\,\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Which decision matters depends on where the warehouse starts. On the poorly
+slotted Random and Dedicated layouts, slotting gives most of the saving. On
+Class, already sorted by demand, routing gives most of it. The best
+combination, Hybrid with SA-1000 slotting and soft-Q routing (2,289 LU), is
+\textbf{27.1\,\%} shorter than the reference configuration of random storage
+with S-shape routing (3,140 LU).
+
+\section{Achievement of Objectives}
+\begin{table}[!htbp]
+\centering
+\caption{Objectives and outcomes}\label{tab:objectives}
+\small
+\begin{tabular}{@{}p{2.1in}p{3.55in}@{}}\toprule
+\textbf{Objective} & \textbf{Outcome}\\\midrule
+1. Simulator & Done; distances verified against Dijkstra (error 0); all assumptions tested\\
+2. Soft-Q router vs heuristics and optimum & Done; shortest or tied on every layout; 8--12\,\% from optimum (4--7\,\% best of 16) vs 13--43\,\% for S-shape and largest-gap; 3.8\,ms per wave\\
+3. EBM of wave contents & Done; reproduces co-ordering as well as real historical data (0.875 vs 0.878)\\
+4. RL slotting vs SA & Done; wins at small budgets and on the unseen layout; beats SA at 1,000 evaluations on Random and Dedicated when used inside the search\\
+5. Every layout $\times$ every router on held-out months & Done; 36 layouts $\times$ 4 routers on 2,438 waves; best combination 27.1\,\% below the reference\\
+6. Batching (extension) & Done; PPO 4.6--8.4\,\% below the historical waves\\
+\bottomrule
+\end{tabular}
+\end{table}

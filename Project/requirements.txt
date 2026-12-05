@@ -1,0 +1,16 @@
+# Versions used for every result in REPORT.md (Python 3.11, CPU only).
+# Keep NumPy 1.26: the cached .pkl files were written with it, and OR-Tools >= 9.15 needs NumPy 2.
+numpy==1.26.4
+pandas==2.2.2
+torch==2.1.2
+networkx==3.2
+scipy==1.17.1
+matplotlib==3.7.3
+ortools==9.14.6206
+# notebooks
+jupyter
+ipykernel==6.25.0
+nbconvert==7.16.2
+nbformat==5.9.2
+# interactive app
+streamlit

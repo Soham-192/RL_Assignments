@@ -1,0 +1,109 @@
+% ---------------- CHAPTER 1 ------------------------------------------
+\clearpage
+\chapter{Introduction}
+
+\section{Background}
+Order picking is the retrieval of products from storage to fill customer
+orders. It is the most labour-intensive activity in a warehouse and is
+estimated to account for up to 55\,\% of warehouse operating cost, with
+travel taking roughly half of a picker's time \cite{masae2020,dunn2024drl}.
+In a picker-to-parts warehouse a worker pushes a cart through the aisles,
+collects the items of a batch of orders (a \emph{wave}) and returns to the
+depot. Reviews of warehouse operations name three linked decisions behind
+this walking \cite{masae2020,boysen2019}:
+\begin{itemize}
+\item \textbf{Storage assignment (slotting):} which storage locations hold
+each product. It changes rarely, for example monthly.
+\item \textbf{Order batching:} which orders are collected together on one
+cart. It is decided daily.
+\item \textbf{Picker routing:} the order in which the picker visits the
+locations of a wave. It is decided for every cart trip.
+\end{itemize}
+A layout that keeps popular and frequently co-ordered products near each
+other and near the depot shortens every route that follows; a good batching
+puts orders with nearby items on the same cart; and a good router turns any
+pick list into a short walk.
+
+De Assis et al.\ \cite{deassis2025} published an anonymised dataset from the
+warehouse of a footwear manufacturer: about ten months of real picking waves
+(January--October 2023), the coordinates of every storage location,
+navigation points of the aisles and four complete storage layouts (random,
+class-based, dedicated and hybrid). It allows all three decisions to be
+studied on real demand rather than on synthetic instances.
+
+Reinforcement learning (RL) \cite{sutton2018} suits sequential decisions such as choosing the
+next location to visit, and attention-based policies have been trained for
+routing problems with good results \cite{kool2019,bello2016}. Energy-based
+models (EBMs) assign a scalar energy to each configuration, with low energy
+meaning likely or good \cite{song2021ebm}. They link to RL through
+maximum-entropy methods, in which the optimal policy is a Boltzmann
+distribution whose energy is the negative soft Q-value \cite{haarnoja2017}.
+This project uses energy at three levels: over wave contents (the demand
+model), over routing actions (the router's policy) and over layouts (the
+simulated-annealing baseline samples layouts from a Boltzmann distribution
+over their cost).
+
+\section{Motivation}
+Three practical problems motivate the work.
+\begin{enumerate}
+\item \textbf{Items are stored in several places.} In the provided layouts a
+product-size is held at a median of 4--9 locations, so a router must choose
+\emph{which copy} of each item to visit as well as the visiting order. The
+classical S-shape and largest-gap heuristics were designed for one location
+per item, and exact solvers become slow as waves grow.
+\item \textbf{Future demand is unknown when the layout is chosen.} A layout
+is fixed before the orders arrive. Optimising it on past waves risks fitting
+those exact waves; a generative model of demand gives an unlimited supply of
+realistic waves on which to train and select layouts.
+\item \textbf{The three decisions are usually studied apart.} Learned
+methods in the literature address routing, storage or batching one at a
+time, on synthetic data. It is not known how much each decision contributes
+in a real warehouse, or whether RL is competitive with search for each.
+\end{enumerate}
+
+\section{Problem Statement}
+Given the warehouse geometry and the historical picking waves of
+\cite{deassis2025}, (a) learn a routing policy that, for any wave and
+layout, chooses which location to collect each item from and in what order;
+(b) learn an assignment of high-demand products to storage locations,
+trained on waves sampled from an energy-based model of demand; and (c) learn
+how to group a day's orders into carts, such that the walking distance on
+\emph{unseen} months is minimised. The central questions are how close a
+learned router gets to the exact optimum, whether a layout learned against
+synthetic demand shortens real future routes, and how much of the total
+saving comes from each decision.
+
+\section{Objectives}
+\begin{enumerate}[label=\textbf{Objective \arabic*:}, leftmargin=*]
+\item Build a warehouse simulator from the location coordinates and
+navigation points that returns the route length of any wave under any
+storage layout and routing method.
+\item Train a soft Q-learning routing agent and measure its gap to the exact
+optimum, with the S-shape, largest-gap and nearest-neighbour heuristics as
+baselines.
+\item Train an energy-based model (RBM) on wave contents and validate it by
+comparing sampled and real waves on wave size, product frequency and
+pairwise co-occurrence.
+\item Train a PPO slotting agent that swaps the locations of the
+highest-demand products, with reward computed on waves sampled from the
+EBM, and compare it with simulated annealing at equal search budgets.
+\item Evaluate every layout with every router on held-out waves (train
+January--July, test August--October 2023) and report the saving relative to
+random storage with S-shape routing.
+\item (Extension) Train a PPO order-batching agent and compare it with the
+warehouse's historical waves and with batching heuristics.
+\end{enumerate}
+
+\section{Scope}
+Distances are simulated on the navigation graph, because the dataset holds
+no real routes or times; they are reported in the dataset's layout units
+(LU). Stock levels and replenishment are not in the data and are out of
+scope. Batching is offline per day, with all of a day's orders known in
+advance. Slotting is restricted to the 30 highest-demand references, which
+carry two-thirds of the picked units.
+
+\section{Organisation of the Report}
+Chapter~2 surveys related work, the literature gaps and the novelty;
+Chapter~3 the requirements and data limitations; Chapters~4 and~5 the design
+and implementation; Chapter~6 testing; Chapter~7 the results; and Chapter~8
+the conclusions and future scope.

@@ -1,0 +1,315 @@
+% =====================================================================
+%  REINFORCEMENT LEARNING (24DS742) END-SEMESTER PROJECT REPORT
+%  Dept. of CSE, Amrita School of Computing, Bengaluru.
+%  Same layout as the minor-project report; title page as in the
+%  course's end-semester template.
+%
+%  COMPILE:  Overleaf -> Menu -> Compiler -> pdfLaTeX (or XeLaTeX).
+%  Keep amrita_logo.png, figures/ and chapters/ next to this file.
+%  Figures are drawn by make_figures.py from ../results.
+% =====================================================================
+\documentclass[12pt]{report}
+
+% ---------------- Page setup: equal left/right margins (text centred) -
+\usepackage[letterpaper,
+            top=1.25in, bottom=1.15in, left=1.25in, right=1.25in,
+            headsep=0.35in, footskip=0.5in]{geometry}
+
+% ---------------- Fonts ----------------------------------------------
+\usepackage{iftex}
+\iftutex
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{%
+    \setmainfont{Liberation Serif}}}
+\IfFontExistsTF{Calibri}{\newfontfamily\hffont{Calibri}}{%
+  \IfFontExistsTF{Carlito}{\newfontfamily\hffont{Carlito}}{%
+    \newfontfamily\hffont{Liberation Sans}}}
+\else
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\newcommand{\hffont}{\fontfamily{phv}\selectfont}
+\fi
+
+% ---------------- Packages -------------------------------------------
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[labelsep=colon]{caption}
+\usepackage[numbers,square,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{itemsep=2pt, topsep=4pt}
+\renewcommand{\arraystretch}{1.15}
+
+% ---------------- Page border (1.5 pt box, 24 pt from page edge) -----
+\AddToShipoutPictureBG{%
+  \setlength{\fboxrule}{1.5pt}\setlength{\fboxsep}{0pt}%
+  \put(\LenToUnit{24pt},\LenToUnit{24pt}){%
+    \framebox{\rule{0pt}{\dimexpr\paperheight-48pt-2\fboxrule\relax}%
+              \hspace*{\dimexpr\paperwidth-48pt-2\fboxrule\relax}}}}
+
+% =====================================================================
+%  DETAILS
+% =====================================================================
+\newcommand{\projecttitle}{Energy-Based Models and Reinforcement Learning\\
+  for Storage Assignment, Order Batching and\\ Picker Routing in a Footwear Warehouse}
+\newcommand{\monthyear}{December 2026}
+\newcommand{\guidename}{Dr. Bharath K P}
+
+% ---------------- Headers and footers --------------------------------
+\fancypagestyle{front}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\thepage}}
+\fancypagestyle{main}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyhead[L]{\hffont\small\leftmark}
+  \fancyhead[R]{\hffont\small\monthyear}
+  \fancyfoot[L]{\hffont\small\vspace*{\baselineskip}Dept. of CSE, ASC, Bengaluru}
+  \fancyfoot[R]{\hffont\small Page | \thepage\vspace*{\baselineskip}}}
+\fancypagestyle{plain}{}
+
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{}
+
+% \chapter does not start a new page by itself: put \clearpage before it.
+\makeatletter
+\renewcommand{\chapter}{\global\@topnum\z@\@afterindentfalse
+  \secdef\@chapter\@schapter}
+\makeatother
+
+% ---------------- Headings -------------------------------------------
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{16}{19}\bfseries\centering}
+  {CHAPTER - \thechapter}{6pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+\titleformat{\section}{\normalfont\fontsize{12}{14}\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titleformat{\subsection}{\normalfont\fontsize{12}{14}\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{1}
+
+% ---------------- Table of Contents style ----------------------------
+\contentsmargin{0.5in}
+\newcommand{\tocdots}{\titlerule*[0.6pc]{.}}
+\titlecontents{chapter}[0pt]{\addvspace{3pt}}
+  {CHAPTER \thecontentslabel\ -- \MakeUppercase}
+  {\hspace*{0.25in}\MakeUppercase}
+  {\tocdots\contentspage}
+\titlecontents{section}[0.95in]{}
+  {\contentslabel{0.45in}\MakeUppercase}{\MakeUppercase}
+  {\tocdots\contentspage}
+\titlecontents{subsection}[1.55in]{}
+  {\contentslabel{0.6in}\MakeUppercase}{\MakeUppercase}
+  {\tocdots\contentspage}
+\titlecontents{figure}[0.75in]{\addvspace{2pt}}
+  {\makebox[0pt][r]{\makebox[0.75in][l]{Fig. \thecontentslabel}}}{}{\tocdots\contentspage}
+\titlecontents{table}[0.85in]{\addvspace{2pt}}
+  {\makebox[0pt][r]{\makebox[0.85in][l]{Table \thecontentslabel}}}{}{\tocdots\contentspage}
+
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\bibname}{REFERENCES}
+
+% ---------------- Captions -------------------------------------------
+\captionsetup[figure]{name=Fig., font=bf, labelfont=bf, skip=6pt}
+\captionsetup[table]{name=Table, font=bf, labelfont=bf, position=top, skip=6pt}
+
+% ---------------- References (IEEE style numbering "[1].") -----------
+\renewcommand{\bibnumfmt}[1]{[#1].}
+\setlength{\bibsep}{3pt}
+
+\newcommand{\leftlists}{%
+  \titleformat{name=\chapter,numberless}[block]
+    {\normalfont\fontsize{16}{19}\bfseries\centering}{}{0pt}{}}
+
+\newcommand{\frontchapter}[1]{%
+  \clearpage\phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \chapter*{#1}}
+
+% Let figures and tables share pages with text
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\newcommand{\figw}[3][1.0]{% \figw[width]{file}{caption}  (label = fig:file)
+  \begin{figure}[!htbp]\centering
+  \includegraphics[width=#1\linewidth]{figures/#2}
+  \caption{#3}\label{fig:#2}\end{figure}}
+
+\begin{document}
+
+\addtocontents{toc}{\protect\hfill\textbf{Page No.}\protect\par}
+
+% =====================================================================
+%  TITLE PAGE  (end-semester template)
+% =====================================================================
+\pagestyle{front}
+\pagenumbering{roman}
+\setcounter{page}{1}
+\begin{titlepage}
+\thispagestyle{front}
+\centering
+\vspace*{0.5in}
+{\fontsize{14}{18}\selectfont\bfseries \projecttitle\par}
+\vspace{10pt}
+A PROJECT REPORT\par
+\vspace{10pt}
+{\fontsize{14}{17}\selectfont\bfseries\itshape Submitted by\par}
+\vspace{12pt}
+{\fontsize{13}{16}\selectfont
+\begin{tabular}{@{}l@{\hspace{0.6in}}l@{}}
+BL.SC.P2DSC25025 & Soham Ghosh\\[8pt]
+BL.SC.P2DSC25026 & Sai Pranav\\
+\end{tabular}}\par
+\vspace{16pt}
+{\fontsize{14}{17}\selectfont\bfseries\itshape as part of the course completion for\par}
+\vspace{10pt}
+{\fontsize{14}{17}\selectfont\bfseries\itshape Reinforcement Learning (24DS742)\par}
+\vspace{10pt}
+III Semester\par
+\vspace{10pt}
+{\fontsize{15}{18}\selectfont\bfseries MASTER OF TECHNOLOGY\par}
+\vspace{8pt}
+{\small IN\par}
+\vspace{8pt}
+COMPUTER SCIENCE AND ENGINEERING\par
+\vspace{8pt}
+\includegraphics[width=1.75in]{amrita_logo.png}\par
+\vspace{10pt}
+AMRITA SCHOOL OF COMPUTING, BENGALURU\par
+\vspace{10pt}
+{\fontsize{14}{17}\selectfont AMRITA VISHWA VIDYAPEETHAM\par}
+\vspace{10pt}
+BENGALURU 560 035\par
+\vspace{10pt}
+\MakeUppercase{\monthyear}\par
+\end{titlepage}
+\setcounter{page}{2}
+
+% =====================================================================
+%  FRONT MATTER
+% =====================================================================
+\frontchapter{ACKNOWLEDGEMENTS}
+\begin{spacing}{1.5}
+\setlength{\parindent}{0.5in}
+\leavevmode\hspace*{0.5in}The satisfaction that accompanies successful completion of any task would
+be incomplete without mention of people who made it possible, and whose
+constant encouragement and guidance have been source of inspiration
+throughout the course of this project work.
+
+We offer our sincere pranams at the lotus feet of \textbf{``AMMA'',
+MATA AMRITANANDAMAYI DEVI} who showered her blessing upon us throughout the
+course of this project work.
+
+We owe our gratitude to \textbf{Prof. Manoj P.}, Director, Amrita Vishwa
+Vidyapeetham Bengaluru Campus. We would like to place our heartfelt gratitude
+to \textbf{Dr. Gopalakrishnan E.A.}, Principal, Amrita School of Computing and
+Amrita School of Artificial Intelligence, Bengaluru for his valuable support
+and inspiration.
+
+It is a great pleasure to express our gratitude and indebtedness to our
+course faculty \textbf{\guidename}, Department of Computer Science and
+Engineering, Amrita School of Computing, Bengaluru for his valuable guidance,
+encouragement, moral support, and affection throughout the project work.
+
+We would like to express our gratitude to the panel members for their
+suggestions, encouragement, and moral support during the process of project
+work and all faculty members for their academic support. Finally, we are
+forever grateful to our parents, who have loved, supported and encouraged us
+in all our endeavors.
+\end{spacing}
+
+\frontchapter{ABSTRACT}
+\begin{spacing}{1.5}
+Walking takes most of an order picker's working time, and three decisions
+set how far a picker walks: where products are stored (slotting), which
+orders share a cart (batching) and the path taken through the aisles
+(routing). This project puts a learning agent on each decision for the real
+footwear warehouse published by de Assis et al.\ (2025), which holds 9,707
+picking waves from January to October 2023, the warehouse geometry and four
+storage layouts. A simulator is rebuilt from the dataset's incomplete
+navigation files and returns the route length of any wave under any layout
+and router. A restricted Boltzmann machine, an energy-based model, learns
+which products are ordered together and generates synthetic waves. A soft
+Q-learning agent with a Boltzmann policy and an attention network over
+candidate pick locations routes the picker while also choosing which copy of
+an item to visit. A PPO agent swaps product locations using rewards computed
+on the synthetic waves, and a second PPO agent forms carts from a day's
+orders. All models train on January--July and are tested on August--October
+2023. The demand model reproduces the real co-ordering structure (covariance
+correlation 0.875, against 0.878 for real training months). The router is
+8--12\,\% above the exact optimum against 13--43\,\% for the S-shape and
+largest-gap heuristics, and gives the shortest mean route on three of four
+layouts in 3.8\,ms per wave. The slotting agent beats simulated annealing at
+equal small budgets and on an unseen layout; at 1,000 evaluations it helps
+only as a proposal inside the search. The batching agent walks 4.6--8.4\,\%
+less than the warehouse's own waves. The best combination is 27.1\,\% shorter
+than random storage with S-shape routing.
+\end{spacing}
+
+\clearpage
+{\linespread{0.95}\selectfont\tableofcontents}
+
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+{\let\clearpage\relax\leftlists\listoffigures}
+
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+{\let\clearpage\relax\leftlists\listoftables}
+
+
+
+% =====================================================================
+%  MAIN CHAPTERS
+% =====================================================================
+\clearpage
+\pagestyle{main}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\onehalfspacing
+
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_literature}
+\input{chapters/ch3_requirements}
+\input{chapters/ch4_design}
+\input{chapters/ch5_implementation}
+\input{chapters/ch6_testing}
+\input{chapters/ch7_results}
+\input{chapters/ch8_conclusion}
+
+% =====================================================================
+%  REFERENCES  (ordered by first citation; books and websites last)
+% =====================================================================
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{REFERENCES}
+\markboth{References}{}
+\begin{singlespace}\sloppy
+\input{chapters/references}
+\end{singlespace}
+
+\end{document}

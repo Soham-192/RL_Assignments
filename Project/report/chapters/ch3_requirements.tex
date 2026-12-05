@@ -1,0 +1,95 @@
+% ---------------- CHAPTER 3 ------------------------------------------
+\clearpage
+\chapter{System Requirements and Analysis}
+
+\section{Software Requirements}
+All components are written in Python. Table~\ref{tab:software} lists the
+libraries and the versions used for every reported result.
+
+\begin{table}[!htbp]
+\centering
+\caption{Software requirements}\label{tab:software}
+\small
+\begin{tabular}{@{}p{1.5in}p{0.85in}p{3.3in}@{}}\toprule
+\textbf{Software} & \textbf{Version} & \textbf{Use}\\\midrule
+Python & 3.11.2 & Implementation language\\
+PyTorch (CPU) & 2.1.2 & RBM, soft-Q network, PPO policies\\
+NumPy / pandas & 1.26.4 / 2.2.2 & Data handling, simulator\\
+SciPy & 1.17.1 & KS tests, statistics\\
+NetworkX & 3.2 & Reference shortest paths (verification of the simulator)\\
+Google OR-Tools & 9.14 & Routing reference for large waves\\
+Matplotlib & 3.7.3 & Figures\\
+Streamlit / Jupyter & 1.32.2 / -- & Interactive app and stage notebooks\\
+Operating system & Windows 11 & Development and experiments\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+OR-Tools needs NumPy 1.26; installing it into a global environment with
+NumPy 2 breaks pandas. The project therefore runs in its own virtual
+environment with pinned versions.
+
+\section{Hardware Requirements}
+No GPU is needed. All training and evaluation ran on a laptop with an
+11th-generation Intel Core i5-11260H (6 cores, 12 threads, 2.6\,GHz) and
+16\,GB of RAM. The full pipeline takes about 2.5 hours, and the extensions
+(router candidate study, slotting v2/v3, batching) about 3.5 hours more.
+The exact router and OR-Tools run in 8 parallel processes during
+evaluation.
+
+\section{Dataset}
+The data are the order-picking records of a footwear manufacturer's
+warehouse \cite{deassis2025}. Table~\ref{tab:data} summarises them after
+cleaning. An \emph{item} is a product reference in one size; a \emph{wave}
+is the set of items collected on one cart trip.
+
+\begin{table}[!htbp]
+\centering
+\caption{Dataset summary}\label{tab:data}
+\small
+\begin{tabular}{@{}p{2.6in}p{3.0in}@{}}\toprule
+\textbf{Quantity} & \textbf{Value}\\\midrule
+Period & 5 January -- 19 October 2023\\
+Picking waves / customer orders & 9,707 / 32,634\\
+Product references / reference-sizes & 198 / 2,454\\
+Storage locations with coordinates & 2,292 (466 pick stops)\\
+Navigation points in file & 44 (no edges given)\\
+Provided layouts & Random, Class, Dedicated, Hybrid\\
+Units per wave & median 24; 75\,\% of waves hold exactly 24 (one cart)\\
+Training waves (Jan--Jul) & 7,159\\
+Test waves (Aug--Oct) & 2,548 (2,438 non-empty after the coverage rule)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analysis of Data Limitations}\label{sec:datalim}
+The dataset was inspected before any modelling. Table~\ref{tab:limits}
+lists the problems found and how each was handled; every assumption is a
+named constant in one configuration file, and Section~\ref{sec:sensitivity}
+tests whether the conclusions depend on it.
+
+\begin{longtable}{@{}p{0.2in}p{2.25in}p{3.25in}@{}}
+  \caption{Data limitations and how they were handled}\label{tab:limits}\\
+  \toprule
+  \textbf{No.} & \textbf{Limitation} & \textbf{Handling}\\
+  \midrule
+  \endfirsthead
+  \multicolumn{3}{@{}l}{\textit{Table \thetable\ continued}}\\
+  \toprule
+  \textbf{No.} & \textbf{Limitation} & \textbf{Handling}\\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  1 & Navigation file has 44 points but no edges, and the right cross aisle stops at RC-08 & Points sharing $x$ are joined (3 cross aisles) and points sharing $y$ (17 picking aisles), as in the dataset's own plotting code; the right aisle is extended to the bottom because RC-01 to RC-05 occur as real pick codes\\
+  2 & Units: stated as metres, but bays are 16 apart and $y$ spans 1,440 & All distances reported in layout units (LU); 1 LU $\approx$ 1 dm is indicative only, and only relative comparisons are made\\
+  3 & Depot not given & Assumed at CC-01, the bottom of the central aisle; LC-01 and RC-01 tested\\
+  4 & $z$ described as floor, but $z = 1$ and $z = 2$ share identical $(x, y)$ & Treated as rack level: 2,292 locations collapse to 466 pick stops; the floor reading is tested\\
+  5 & Layout cells are reference;size, not quantities; no stock levels & Layouts modelled at reference-size level; stock-outs out of scope\\
+  6 & Layouts cover 88.7--93.8\,\% of demanded units & All layouts compared on the 2,907 items all four hold (83.5\,\% of units); 642 waves that become empty are dropped\\
+  7 & 48--49 layout locations and 22 pick codes lack coordinates & Dropped and counted\\
+  8 & No provided layout matches the real 2023 storage (13\,\% of picks agree with Random) & Each wave's items are re-mapped onto the layout being scored\\
+  9 & Demand is per reference, layouts per reference-size & The RBM models references; sizes and units are drawn from each reference's historical blocks\\
+  10 & ``Swap two products'' undefined when a reference spans many locations & Swap move of Section~\ref{sec:swap} preserves capacity, sizes and replication\\
+  11 & No real routes or times & Evaluation uses simulated distance only\\
+\end{longtable}

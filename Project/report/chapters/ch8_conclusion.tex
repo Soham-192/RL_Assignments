@@ -1,0 +1,36 @@
+% ---------------- CHAPTER 8 ------------------------------------------
+\clearpage
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+This project placed a learning agent on each of the three decisions that set
+a picker's walking distance and evaluated them together on the real
+footwear warehouse of de Assis et al.\ \cite{deassis2025}, training on
+January--July and testing on August--October 2023. The RBM
+demand model reproduces co-ordering as well as the real historical months
+do (0.875 against 0.878), and layouts chosen on its samples keep their gains
+on real waves. The soft Q-learning router chooses both the copy and the
+order; it is 8--12\,\% above the exact optimum against 13--43\,\% for
+S-shape and largest-gap, and needs 3.8\,ms per wave. The PPO slotting agent
+improves every layout without any evaluation, including an unseen one, and
+beats simulated annealing at small budgets; at 1,000 evaluations it helps
+only inside the search. The PPO batching agent walks 4.6--8.4\,\% less than
+the warehouse's own waves. Which decision matters depends on the starting
+layout, and the best combination is 27.1\,\% shorter than random storage
+with S-shape routing.
+
+\section{Limitations}
+Distances are simulated (no real routes or times; the unit and depot are
+assumed), stock levels are not modelled, the slotting policy alone does not
+match annealing at 1,000 evaluations (an exact-router reward would take over
+a day to train on a CPU), and batching is offline per day.
+
+\section{Future Scope}
+\begin{itemize}
+\item \textbf{Joint training:} train slotting and batching with the learned
+router in the loop, so each decision is optimised for the others.
+\item \textbf{Online batching:} orders arriving during the day, with due
+times and several pickers.
+\item \textbf{Stronger slotting reward:} the exact router as reward on a
+GPU, and more than the top-30 references.
+\end{itemize}

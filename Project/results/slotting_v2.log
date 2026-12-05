@@ -1,0 +1,68 @@
+  ppo ep   40 mean episode improvement  2.66%  t    34s
+  ppo ep   80 mean episode improvement  2.98%  t    68s
+  ppo ep  120 mean episode improvement  2.28%  t   104s
+  ppo ep  160 mean episode improvement  1.98%  t   138s
+  ppo ep  200 mean episode improvement  3.73%  t   172s
+  ppo ep  240 mean episode improvement  2.93%  t   205s
+  ppo ep  280 mean episode improvement  2.66%  t   238s
+  ppo ep  320 mean episode improvement  3.01%  t   270s
+  ppo ep  360 mean episode improvement  2.39%  t   302s
+  ppo ep  400 mean episode improvement  2.14%  t   335s
+  ppo ep  440 mean episode improvement  2.69%  t   368s
+  ppo ep  480 mean episode improvement  3.06%  t   400s
+  ppo ep  520 mean episode improvement  2.37%  t   435s
+  ppo ep  560 mean episode improvement  2.29%  t   468s
+  ppo ep  600 mean episode improvement  2.26%  t   500s
+  ppo ep  640 mean episode improvement  2.96%  t   535s
+  ppo ep  680 mean episode improvement  2.50%  t   571s
+  ppo ep  720 mean episode improvement  2.71%  t   603s
+  ppo ep  760 mean episode improvement  2.81%  t   633s
+  ppo ep  800 mean episode improvement  2.45%  t   662s
+  ppo ep  840 mean episode improvement  3.25%  t   692s
+  ppo ep  880 mean episode improvement  2.06%  t   722s
+  ppo ep  920 mean episode improvement  2.36%  t   752s
+  ppo ep  960 mean episode improvement  3.71%  t   783s
+  ppo ep 1000 mean episode improvement  3.35%  t   814s
+  ppo ep 1040 mean episode improvement  3.30%  t   844s
+  ppo ep 1080 mean episode improvement  2.87%  t   875s
+  ppo ep 1120 mean episode improvement  2.38%  t   905s
+  ppo ep 1160 mean episode improvement  3.61%  t   933s
+  ppo ep 1200 mean episode improvement  3.10%  t   963s
+  ppo ep 1240 mean episode improvement  4.13%  t   992s
+  ppo ep 1280 mean episode improvement  3.61%  t  1022s
+  ppo ep 1320 mean episode improvement  4.16%  t  1052s
+  ppo ep 1360 mean episode improvement  2.88%  t  1081s
+  ppo ep 1400 mean episode improvement  2.60%  t  1110s
+  ppo ep 1440 mean episode improvement  2.72%  t  1140s
+  ppo ep 1480 mean episode improvement  2.34%  t  1170s
+  ppo ep 1520 mean episode improvement  2.62%  t  1201s
+  ppo ep 1560 mean episode improvement  2.68%  t  1232s
+  ppo ep 1600 mean episode improvement  2.46%  t  1264s
+  ppo ep 1640 mean episode improvement  2.83%  t  1297s
+  ppo ep 1680 mean episode improvement  3.16%  t  1330s
+  ppo ep 1720 mean episode improvement  3.92%  t  1360s
+  ppo ep 1760 mean episode improvement  1.16%  t  1393s
+  ppo ep 1800 mean episode improvement  3.21%  t  1426s
+  ppo ep 1840 mean episode improvement  2.85%  t  1460s
+  ppo ep 1880 mean episode improvement  2.77%  t  1490s
+  ppo ep 1920 mean episode improvement  3.25%  t  1522s
+  ppo ep 1960 mean episode improvement  3.67%  t  1553s
+  ppo ep 2000 mean episode improvement  3.15%  t  1584s
+C:\Users\soham\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\nn\modules\transformer.py:380: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. (Triggered internally at ..\aten\src\ATen\NestedTensorImpl.cpp:180.)
+  output = torch._nested_tensor_from_mask(output, src_key_padding_mask.logical_not(), mask_check=False)
+  ppo ep   40 mean episode improvement  2.81%  t   150s
+  ppo ep   80 mean episode improvement  4.02%  t   309s
+  ppo ep  120 mean episode improvement  3.97%  t   454s
+  ppo ep  160 mean episode improvement  4.16%  t   574s
+  ppo ep  200 mean episode improvement  2.78%  t   704s
+  ppo ep  240 mean episode improvement  4.01%  t   825s
+  ppo ep  280 mean episode improvement  4.12%  t   946s
+training: {'v2': (2000, 1588), 'v3': (300, 1012)}
+Random {'base': 3317.8, 'SA-1000': 2734.7, 'v1 greedy': 3245.2, 'v1 best-of-9': 3147.8, 'v1 RL-proposal-SA-1000': 2718.2, 'v1 RL+SA-1000': 2680.8, 'v2 greedy': 3205.5, 'v2 best-of-9': 3087.7, 'v2 RL-proposal-SA-1000': 2684.0, 'v2 RL+SA-1000': 2692.4, 'v3 greedy': 3192.9, 'v3 best-of-9': 3062.7, 'v3 RL-proposal-SA-1000': 2730.1, 'v3 RL+SA-1000': 2673.1}
+Class {'base': 2592.0, 'SA-1000': 2387.5, 'v1 greedy': 2558.0, 'v1 best-of-9': 2529.4, 'v1 RL-proposal-SA-1000': 2394.3, 'v1 RL+SA-1000': 2332.6, 'v2 greedy': 2596.3, 'v2 best-of-9': 2546.5, 'v2 RL-proposal-SA-1000': 2392.5, 'v2 RL+SA-1000': 2393.0, 'v3 greedy': 2558.6, 'v3 best-of-9': 2542.5, 'v3 RL-proposal-SA-1000': 2370.9, 'v3 RL+SA-1000': 2359.3}
+Dedicated {'base': 3875.5, 'SA-1000': 3410.0, 'v1 greedy': 3848.3, 'v1 best-of-9': 3763.0, 'v1 RL-proposal-SA-1000': 3398.3, 'v1 RL+SA-1000': 3380.3, 'v2 greedy': 3843.1, 'v2 best-of-9': 3725.0, 'v2 RL-proposal-SA-1000': 3403.4, 'v2 RL+SA-1000': 3453.5, 'v3 greedy': 3828.2, 'v3 best-of-9': 3709.0, 'v3 RL-proposal-SA-1000': 3414.4, 'v3 RL+SA-1000': 3399.3}
+Hybrid {'base': 2905.3, 'SA-1000': 2697.7, 'v1 greedy': 2914.3, 'v1 best-of-9': 2846.8, 'v1 RL-proposal-SA-1000': 2638.4, 'v1 RL+SA-1000': 2673.9, 'v2 greedy': 2898.1, 'v2 best-of-9': 2878.2, 'v2 RL-proposal-SA-1000': 2638.9, 'v2 RL+SA-1000': 2670.0, 'v3 greedy': 2886.0, 'v3 best-of-9': 2878.4, 'v3 RL-proposal-SA-1000': 2610.5, 'v3 RL+SA-1000': 2631.9}
+Random {'base': 0.0, 'SA-1000': 14.5, 'v1 greedy': 2.4, 'v1 best-of-9': 4.0, 'v1 RL-proposal-SA-1000': 14.8, 'v1 RL+SA-1000': 15.5, 'v2 greedy': 0.5, 'v2 best-of-9': 5.7, 'v2 RL-proposal-SA-1000': 15.4, 'v2 RL+SA-1000': 16.3, 'v3 greedy': -0.8, 'v3 best-of-9': 5.3, 'v3 RL-proposal-SA-1000': 15.9, 'v3 RL+SA-1000': 16.7}
+Class {'base': 0.0, 'SA-1000': 1.7, 'v1 greedy': 0.8, 'v1 best-of-9': 1.7, 'v1 RL-proposal-SA-1000': 1.7, 'v1 RL+SA-1000': 2.9, 'v2 greedy': 0.2, 'v2 best-of-9': 1.3, 'v2 RL-proposal-SA-1000': 2.4, 'v2 RL+SA-1000': 2.0, 'v3 greedy': 0.6, 'v3 best-of-9': 2.3, 'v3 RL-proposal-SA-1000': 1.8, 'v3 RL+SA-1000': 2.9}
+Dedicated {'base': 0.0, 'SA-1000': 13.5, 'v1 greedy': 1.6, 'v1 best-of-9': 5.6, 'v1 RL-proposal-SA-1000': 14.2, 'v1 RL+SA-1000': 13.7, 'v2 greedy': 2.8, 'v2 best-of-9': 6.4, 'v2 RL-proposal-SA-1000': 14.1, 'v2 RL+SA-1000': 13.4, 'v3 greedy': 2.9, 'v3 best-of-9': 8.2, 'v3 RL-proposal-SA-1000': 13.8, 'v3 RL+SA-1000': 13.8}
+Hybrid {'base': 0.0, 'SA-1000': 2.8, 'v1 greedy': 0.7, 'v1 best-of-9': 0.7, 'v1 RL-proposal-SA-1000': 2.6, 'v1 RL+SA-1000': 3.0, 'v2 greedy': -0.3, 'v2 best-of-9': -1.3, 'v2 RL-proposal-SA-1000': 3.0, 'v2 RL+SA-1000': 1.8, 'v3 greedy': -0.1, 'v3 best-of-9': 0.7, 'v3 RL-proposal-SA-1000': 2.7, 'v3 RL+SA-1000': 2.0}

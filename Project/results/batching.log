@@ -1,0 +1,235 @@
+days: train 129, test 49; orders/day median 185
+train day instances 516 built in 25s
+  batching ep   100  RL sample / seed heuristic on the same windows 1.123  t    42s
+  batching ep   200  RL sample / seed heuristic on the same windows 1.064  t    87s
+  batching ep   300  RL sample / seed heuristic on the same windows 1.032  t   131s
+  batching ep   400  RL sample / seed heuristic on the same windows 1.025  t   176s
+  batching ep   500  RL sample / seed heuristic on the same windows 1.023  t   217s
+  batching ep   600  RL sample / seed heuristic on the same windows 1.120  t   257s
+  batching ep   700  RL sample / seed heuristic on the same windows 1.020  t   295s
+  batching ep   800  RL sample / seed heuristic on the same windows 1.036  t   333s
+  batching ep   900  RL sample / seed heuristic on the same windows 0.990  t   370s
+  batching ep  1000  RL sample / seed heuristic on the same windows 1.190  t   410s
+  batching ep  1100  RL sample / seed heuristic on the same windows 1.066  t   452s
+  batching ep  1200  RL sample / seed heuristic on the same windows 1.039  t   494s
+  batching ep  1300  RL sample / seed heuristic on the same windows 1.072  t   533s
+  batching ep  1400  RL sample / seed heuristic on the same windows 1.079  t   569s
+  batching ep  1500  RL sample / seed heuristic on the same windows 1.073  t   606s
+  batching ep  1600  RL sample / seed heuristic on the same windows 1.005  t   636s
+  batching ep  1700  RL sample / seed heuristic on the same windows 0.802  t   662s
+  batching ep  1800  RL sample / seed heuristic on the same windows 1.006  t   689s
+  batching ep  1900  RL sample / seed heuristic on the same windows 0.970  t   716s
+  batching ep  2000  RL sample / seed heuristic on the same windows 1.024  t   743s
+  batching ep  2100  RL sample / seed heuristic on the same windows 1.055  t   770s
+  batching ep  2200  RL sample / seed heuristic on the same windows 1.099  t   798s
+  batching ep  2300  RL sample / seed heuristic on the same windows 1.123  t   826s
+  batching ep  2400  RL sample / seed heuristic on the same windows 1.080  t   856s
+  batching ep  2500  RL sample / seed heuristic on the same windows 0.831  t   883s
+  batching ep  2600  RL sample / seed heuristic on the same windows 1.024  t   912s
+  batching ep  2700  RL sample / seed heuristic on the same windows 0.990  t   939s
+  batching ep  2800  RL sample / seed heuristic on the same windows 1.020  t   967s
+  batching ep  2900  RL sample / seed heuristic on the same windows 1.067  t   994s
+  batching ep  3000  RL sample / seed heuristic on the same windows 1.017  t  1023s
+C:\Users\soham\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\nn\modules\transformer.py:380: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. (Triggered internally at ..\aten\src\ATen\NestedTensorImpl.cpp:180.)
+  output = torch._nested_tensor_from_mask(output, src_key_padding_mask.logical_not(), mask_check=False)
+2023-08-01 done  t    18s
+2023-08-02 done  t    22s
+2023-08-03 done  t    34s
+2023-08-04 done  t    39s
+2023-08-07 done  t    68s
+2023-08-08 done  t    84s
+2023-08-09 done  t   102s
+2023-08-10 done  t   118s
+2023-08-13 done  t   173s
+2023-08-15 done  t   210s
+2023-08-16 done  t   232s
+2023-08-17 done  t   246s
+2023-08-18 done  t   247s
+2023-08-21 done  t   248s
+2023-08-22 done  t   622s
+2023-08-23 done  t   622s
+2023-08-24 done  t   721s
+2023-08-28 done  t   802s
+2023-08-29 done  t   825s
+2023-08-30 done  t   875s
+2023-08-31 done  t   923s
+2023-09-01 done  t   967s
+2023-09-05 done  t   997s
+2023-09-06 done  t  1019s
+2023-09-07 done  t  1035s
+2023-09-08 done  t  1046s
+2023-09-10 done  t  1051s
+2023-09-12 done  t  1111s
+2023-09-13 done  t  1137s
+2023-09-17 done  t  1145s
+2023-09-18 done  t  1146s
+2023-09-19 done  t  1327s
+2023-09-21 done  t  1422s
+2023-09-25 done  t  1463s
+2023-09-26 done  t  1467s
+2023-09-29 done  t  1470s
+2023-10-02 done  t  1708s
+2023-10-03 done  t  1715s
+2023-10-04 done  t  1717s
+2023-10-05 done  t  1770s
+2023-10-06 done  t  1799s
+2023-10-10 done  t  1800s
+2023-10-11 done  t  1806s
+2023-10-12 done  t  1851s
+2023-10-13 done  t  1925s
+2023-10-16 done  t  1958s
+2023-10-17 done  t  1971s
+2023-10-18 done  t  1981s
+2023-10-19 done  t  1990s
+                        carts  nn_total  softq_total
+layout    method                                    
+Class     FCFS           60.7  115925.4     106809.1
+          Historical     52.1  106726.6      98307.1
+          RL best-of-8   52.8   97517.1      90096.4
+          RL greedy      52.8   97524.0      90106.3
+          Seed           53.6  105814.0      96891.3
+Dedicated FCFS           60.7  159865.2     147891.6
+          Historical     52.1  146103.1     134197.3
+          RL best-of-8   52.8  136613.9     127362.2
+          RL greedy      52.8  136624.3     127331.1
+          Seed           53.8  144683.5     131282.8
+Hybrid    FCFS           60.7  134954.4     116441.3
+          Historical     52.1  122401.6     104241.2
+          RL best-of-8   52.7  115302.6      99266.2
+          RL greedy      52.8  115396.2      99413.7
+          Seed           53.7  123395.8     104062.2
+Random    FCFS           60.7   99189.9      93059.3
+          Historical     52.1   91399.1      84930.9
+          RL best-of-8   52.8   84021.6      79177.2
+          RL greedy      52.8   84047.7      79193.8
+          Seed           53.7   89799.7      83456.0
+{
+ "Random": {
+  "Historical": {
+   "carts_per_day": 52.08163265306123,
+   "softq_total_per_day": 84930.89795918367,
+   "nn_total_per_day": 91399.10204081633,
+   "vs_historical_%": 0.0
+  },
+  "FCFS": {
+   "carts_per_day": 60.6530612244898,
+   "softq_total_per_day": 93059.30612244898,
+   "nn_total_per_day": 99189.87755102041,
+   "vs_historical_%": -9.570613709008091
+  },
+  "Seed": {
+   "carts_per_day": 53.6530612244898,
+   "softq_total_per_day": 83455.95918367348,
+   "nn_total_per_day": 89799.71428571429,
+   "vs_historical_%": 1.7366339117467322
+  },
+  "RL greedy": {
+   "carts_per_day": 52.83673469387755,
+   "softq_total_per_day": 79193.79591836735,
+   "nn_total_per_day": 84047.71428571429,
+   "vs_historical_%": 6.755023411589822
+  },
+  "RL best-of-8": {
+   "carts_per_day": 52.795918367346935,
+   "softq_total_per_day": 79177.1836734694,
+   "nn_total_per_day": 84021.63265306123,
+   "vs_historical_%": 6.774583130487343
+  }
+ },
+ "Class": {
+  "Historical": {
+   "carts_per_day": 52.08163265306123,
+   "softq_total_per_day": 98307.0612244898,
+   "nn_total_per_day": 106726.61224489796,
+   "vs_historical_%": 0.0
+  },
+  "FCFS": {
+   "carts_per_day": 60.6530612244898,
+   "softq_total_per_day": 106809.10204081633,
+   "nn_total_per_day": 115925.38775510204,
+   "vs_historical_%": -8.648453844949788
+  },
+  "Seed": {
+   "carts_per_day": 53.57142857142857,
+   "softq_total_per_day": 96891.3469387755,
+   "nn_total_per_day": 105814.04081632652,
+   "vs_historical_%": 1.440094198809816
+  },
+  "RL greedy": {
+   "carts_per_day": 52.775510204081634,
+   "softq_total_per_day": 90106.32653061225,
+   "nn_total_per_day": 97524.0,
+   "vs_historical_%": 8.341958951606433
+  },
+  "RL best-of-8": {
+   "carts_per_day": 52.775510204081634,
+   "softq_total_per_day": 90096.44897959183,
+   "nn_total_per_day": 97517.10204081633,
+   "vs_historical_%": 8.352006603216989
+  }
+ },
+ "Dedicated": {
+  "Historical": {
+   "carts_per_day": 52.08163265306123,
+   "softq_total_per_day": 134197.306122449,
+   "nn_total_per_day": 146103.14285714287,
+   "vs_historical_%": 0.0
+  },
+  "FCFS": {
+   "carts_per_day": 60.6530612244898,
+   "softq_total_per_day": 147891.55102040817,
+   "nn_total_per_day": 159865.18367346938,
+   "vs_historical_%": -10.20456020589846
+  },
+  "Seed": {
+   "carts_per_day": 53.795918367346935,
+   "softq_total_per_day": 131282.77551020408,
+   "nn_total_per_day": 144683.51020408163,
+   "vs_historical_%": 2.1718249765651287
+  },
+  "RL greedy": {
+   "carts_per_day": 52.755102040816325,
+   "softq_total_per_day": 127331.0612244898,
+   "nn_total_per_day": 136624.32653061225,
+   "vs_historical_%": 5.116529605813447
+  },
+  "RL best-of-8": {
+   "carts_per_day": 52.755102040816325,
+   "softq_total_per_day": 127362.16326530612,
+   "nn_total_per_day": 136613.8775510204,
+   "vs_historical_%": 5.093353253236033
+  }
+ },
+ "Hybrid": {
+  "Historical": {
+   "carts_per_day": 52.08163265306123,
+   "softq_total_per_day": 104241.22448979592,
+   "nn_total_per_day": 122401.55102040817,
+   "vs_historical_%": 0.0
+  },
+  "FCFS": {
+   "carts_per_day": 60.6530612244898,
+   "softq_total_per_day": 116441.26530612246,
+   "nn_total_per_day": 134954.4081632653,
+   "vs_historical_%": -11.703662227721413
+  },
+  "Seed": {
+   "carts_per_day": 53.6530612244898,
+   "softq_total_per_day": 104062.20408163265,
+   "nn_total_per_day": 123395.79591836735,
+   "vs_historical_%": 0.17173667043866025
+  },
+  "RL greedy": {
+   "carts_per_day": 52.775510204081634,
+   "softq_total_per_day": 99413.67346938775,
+   "nn_total_per_day": 115396.20408163265,
+   "vs_historical_%": 4.631134221644462
+  },
+  "RL best-of-8": {
+   "carts_per_day": 52.734693877551024,
+   "softq_total_per_day": 99266.24489795919,
+   "nn_total_per_day": 115302.61224489796,
+   "vs_historical_%": 4.772564420829239
+  }
+ }
+}

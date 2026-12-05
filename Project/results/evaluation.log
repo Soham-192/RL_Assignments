@@ -1,0 +1,104 @@
+test waves (non-empty after coverage rule): 2438
+C:\Users\soham\AppData\Local\Programs\Python\Python311\Lib\site-packages\torch\nn\modules\transformer.py:380: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. (Triggered internally at ..\aten\src\ATen\NestedTensorImpl.cpp:180.)
+  output = torch._nested_tensor_from_mask(output, src_key_padding_mask.logical_not(), mask_check=False)
+Random                       {'S-shape': 3139.9, 'Largest-gap': 3784.5, 'Nearest-neighbour': 3525.3, 'Soft-Q (greedy)': 3153.1}
+Random + RL-greedy           {'S-shape': 3080.6, 'Largest-gap': 3674.2, 'Nearest-neighbour': 3431.6, 'Soft-Q (greedy)': 3078.6}
+Random + RL-best-of-9        {'S-shape': 3027.8, 'Largest-gap': 3538.9, 'Nearest-neighbour': 3363.9, 'Soft-Q (greedy)': 3027.0}
+Random + SA-10               {'S-shape': 3105.3, 'Largest-gap': 3709.3, 'Nearest-neighbour': 3514.3, 'Soft-Q (greedy)': 3123.5}
+Random + SA-100              {'S-shape': 2871.2, 'Largest-gap': 3247.5, 'Nearest-neighbour': 3205.3, 'Soft-Q (greedy)': 2868.8}
+Random + SA-1000             {'S-shape': 2714.6, 'Largest-gap': 2928.7, 'Nearest-neighbour': 3047.0, 'Soft-Q (greedy)': 2695.0}
+Random + RL+SA-100           {'S-shape': 2900.5, 'Largest-gap': 3222.7, 'Nearest-neighbour': 3168.9, 'Soft-Q (greedy)': 2849.1}
+Random + RL-proposal-HC-100  {'S-shape': 2948.1, 'Largest-gap': 3406.5, 'Nearest-neighbour': 3253.4, 'Soft-Q (greedy)': 2942.0}
+Random + Uniform-HC-100      {'S-shape': 2927.1, 'Largest-gap': 3317.9, 'Nearest-neighbour': 3203.3, 'Soft-Q (greedy)': 2897.2}
+Class                        {'S-shape': 2703.6, 'Largest-gap': 2880.3, 'Nearest-neighbour': 2553.9, 'Soft-Q (greedy)': 2376.5}
+Class + RL-greedy            {'S-shape': 2691.0, 'Largest-gap': 2877.0, 'Nearest-neighbour': 2540.5, 'Soft-Q (greedy)': 2357.9}
+Class + RL-best-of-9         {'S-shape': 2640.0, 'Largest-gap': 2821.7, 'Nearest-neighbour': 2530.7, 'Soft-Q (greedy)': 2337.1}
+Class + SA-10                {'S-shape': 2669.2, 'Largest-gap': 2854.7, 'Nearest-neighbour': 2557.6, 'Soft-Q (greedy)': 2375.9}
+Class + SA-100               {'S-shape': 2649.3, 'Largest-gap': 2806.8, 'Nearest-neighbour': 2485.8, 'Soft-Q (greedy)': 2319.5}
+Class + SA-1000              {'S-shape': 2622.2, 'Largest-gap': 2810.9, 'Nearest-neighbour': 2489.3, 'Soft-Q (greedy)': 2335.4}
+Class + RL+SA-100            {'S-shape': 2673.3, 'Largest-gap': 2825.5, 'Nearest-neighbour': 2517.8, 'Soft-Q (greedy)': 2341.0}
+Class + RL-proposal-HC-100   {'S-shape': 2664.7, 'Largest-gap': 2865.2, 'Nearest-neighbour': 2495.9, 'Soft-Q (greedy)': 2334.4}
+Class + Uniform-HC-100       {'S-shape': 2657.8, 'Largest-gap': 2811.2, 'Nearest-neighbour': 2517.3, 'Soft-Q (greedy)': 2343.5}
+Dedicated                    {'S-shape': 3362.3, 'Largest-gap': 3915.8, 'Nearest-neighbour': 3607.5, 'Soft-Q (greedy)': 3246.2}
+Dedicated + RL-greedy        {'S-shape': 3276.6, 'Largest-gap': 3782.9, 'Nearest-neighbour': 3605.8, 'Soft-Q (greedy)': 3193.1}
+Dedicated + RL-best-of-9     {'S-shape': 3113.3, 'Largest-gap': 3536.2, 'Nearest-neighbour': 3465.2, 'Soft-Q (greedy)': 3064.3}
+Dedicated + SA-10            {'S-shape': 3289.5, 'Largest-gap': 3806.1, 'Nearest-neighbour': 3589.1, 'Soft-Q (greedy)': 3197.9}
+Dedicated + SA-100           {'S-shape': 3046.7, 'Largest-gap': 3464.2, 'Nearest-neighbour': 3432.5, 'Soft-Q (greedy)': 2995.7}
+Dedicated + SA-1000          {'S-shape': 2821.4, 'Largest-gap': 3128.8, 'Nearest-neighbour': 3297.4, 'Soft-Q (greedy)': 2807.3}
+Dedicated + RL+SA-100        {'S-shape': 2963.9, 'Largest-gap': 3337.2, 'Nearest-neighbour': 3394.0, 'Soft-Q (greedy)': 2949.3}
+Dedicated + RL-proposal-HC-100 {'S-shape': 3055.4, 'Largest-gap': 3446.4, 'Nearest-neighbour': 3462.8, 'Soft-Q (greedy)': 3003.2}
+Dedicated + Uniform-HC-100   {'S-shape': 3126.8, 'Largest-gap': 3564.2, 'Nearest-neighbour': 3464.6, 'Soft-Q (greedy)': 3056.8}
+Hybrid                       {'S-shape': 2418.2, 'Largest-gap': 2496.4, 'Nearest-neighbour': 2810.1, 'Soft-Q (greedy)': 2355.5}
+Hybrid + RL-greedy           {'S-shape': 2394.1, 'Largest-gap': 2460.6, 'Nearest-neighbour': 2820.7, 'Soft-Q (greedy)': 2338.0}
+Hybrid + RL-best-of-9        {'S-shape': 2385.3, 'Largest-gap': 2471.1, 'Nearest-neighbour': 2848.2, 'Soft-Q (greedy)': 2339.3}
+Hybrid + SA-10               {'S-shape': 2454.3, 'Largest-gap': 2538.4, 'Nearest-neighbour': 2846.7, 'Soft-Q (greedy)': 2394.6}
+Hybrid + SA-100              {'S-shape': 2399.5, 'Largest-gap': 2478.2, 'Nearest-neighbour': 2796.9, 'Soft-Q (greedy)': 2340.7}
+Hybrid + SA-1000             {'S-shape': 2337.3, 'Largest-gap': 2404.6, 'Nearest-neighbour': 2796.7, 'Soft-Q (greedy)': 2288.6}
+Hybrid + RL+SA-100           {'S-shape': 2389.6, 'Largest-gap': 2470.5, 'Nearest-neighbour': 2813.2, 'Soft-Q (greedy)': 2352.6}
+Hybrid + RL-proposal-HC-100  {'S-shape': 2388.6, 'Largest-gap': 2448.5, 'Nearest-neighbour': 2747.1, 'Soft-Q (greedy)': 2342.5}
+Hybrid + Uniform-HC-100      {'S-shape': 2455.2, 'Largest-gap': 2526.6, 'Nearest-neighbour': 2803.7, 'Soft-Q (greedy)': 2378.7}
+Historical (as picked)       {'S-shape': 4022.5, 'Largest-gap': 4556.0, 'Nearest-neighbour': 4095.2, 'Soft-Q (greedy)': 4057.4}
+{
+ "S-shape": 0.802429037509791,
+ "Largest-gap": 0.8018612631338512,
+ "Nearest-neighbour": 0.19916715526853787,
+ "Soft-Q (greedy)": 3.802254712082286,
+ "Soft-Q (best of 16)": 62.089327924825135,
+ "Optimum (DP / OR-Tools, 8 procs)": 141.46452538232518
+}
+{
+ "depot=CC-01": [
+  "Class + SA-1000",
+  "Class + RL-best-of-9",
+  "Class",
+  "Hybrid + SA-1000",
+  "Hybrid",
+  "Hybrid + RL-best-of-9",
+  "Random + SA-1000",
+  "Dedicated + SA-1000",
+  "Random + RL-best-of-9",
+  "Dedicated + RL-best-of-9",
+  "Random",
+  "Dedicated"
+ ],
+ "depot=LC-01": [
+  "Class + SA-1000",
+  "Class + RL-best-of-9",
+  "Class",
+  "Hybrid + SA-1000",
+  "Hybrid",
+  "Hybrid + RL-best-of-9",
+  "Random + SA-1000",
+  "Dedicated + SA-1000",
+  "Random + RL-best-of-9",
+  "Random",
+  "Dedicated + RL-best-of-9",
+  "Dedicated"
+ ],
+ "depot=RC-01": [
+  "Class + SA-1000",
+  "Class + RL-best-of-9",
+  "Class",
+  "Hybrid + SA-1000",
+  "Hybrid",
+  "Hybrid + RL-best-of-9",
+  "Random + SA-1000",
+  "Dedicated + SA-1000",
+  "Random + RL-best-of-9",
+  "Dedicated + RL-best-of-9",
+  "Random",
+  "Dedicated"
+ ],
+ "z=floor (penalty 200 LU/floor)": [
+  "Hybrid",
+  "Class",
+  "Random",
+  "Dedicated"
+ ],
+ "coverage=own items (not common set)": [
+  "Class",
+  "Hybrid",
+  "Random",
+  "Dedicated"
+ ]
+}

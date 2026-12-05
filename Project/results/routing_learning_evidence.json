@@ -1,0 +1,26 @@
+{
+ "val_untrained_by_seed": {
+  "0": 4467.513333333333,
+  "1": 4752.64,
+  "2": 4221.633333333333,
+  "3": 4855.106666666667,
+  "4": 3292.346666666667
+ },
+ "val_trained": 2694.233333333333,
+ "val_sshape": 2805.9666666666667,
+ "val_nn": 3022.693333333333,
+ "case_waves": {
+  "42425": {
+   "Untrained network (iteration 0)": 4102.0,
+   "Trained Soft-Q (after learning)": 1962.0
+  },
+  "42342": {
+   "Untrained network (iteration 0)": 3946.0,
+   "Trained Soft-Q (after learning)": 2890.0
+  },
+  "42970": {
+   "Untrained network (iteration 0)": 4848.0,
+   "Trained Soft-Q (after learning)": 2234.0
+  }
+ }
+}
